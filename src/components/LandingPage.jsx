@@ -36,61 +36,68 @@ const CHURCH_POINTS = [
   { Icon: ArrowsClockwise, text: 'Works with Planning Center: invite people and bring in whole groups' },
 ]
 
-// ── Feature deep-dive tour (with screenshots) ──────────
+// ── A week in your group: the tour, one demo group ("Thursday Night Group") day by day ──
+// Screenshots come from coveyspace-app e2e/fake-backend/tests/marketing-screenshots.mjs
 const FEATURE_TOUR = [
   {
-    Icon: ForkKnife,
-    title: 'Meal Signups',
-    color: 'bg-jade/10 text-jade',
-    screenshot: '/screenshots/meal-signup.jpg',
-    alt: 'Meal signup screen',
-    shortDesc: 'Members sign up for an ingredient each week. The app auto-advances to the next meal and cycles back to older ones when the list runs out.',
-    description: "Load up your weekly meal rotation once, and the app handles the rest. Members sign in and claim an ingredient. Pasta week? Someone brings noodles, someone else brings sauce, another brings dessert. The night after your group meets, it automatically advances to the next meal. When the list runs out, it cycles back to meals you haven't had in a while. Tap the menu to edit ingredients, reorder your meal list, or pause signups for weeks you're skipping.",
-  },
-  {
-    Icon: CalendarCheck,
-    title: 'Service Schedules',
-    color: 'bg-lagoon/10 text-lagoon-600',
-    screenshot: '/screenshots/service-signup.jpg',
-    alt: 'Service signup screen',
-    shortDesc: 'Monthly service sign-ups that rotate automatically. Or turn off automation and add events manually as you go.',
-    description: "Service sign-ups work just like meals, but on a monthly cadence. Members browse the list and claim what they'd like to help with. If your group doesn't follow a monthly rhythm, just disable the automation and add service events manually as you go.",
-  },
-  {
-    Icon: ChatCircleDots,
-    title: 'Group Chat',
-    color: 'bg-sage/20 text-sage-700',
-    screenshot: '/screenshots/group-chat.jpg',
-    alt: 'Group chat screen',
-    shortDesc: 'A main group chat for everyone, plus DMs and smaller threads. Share photos and videos, run a quick poll, and get a notification for every message.',
-    description: "A Main Group Chat is set up by default with every member included. You can also direct message any member or start a smaller group chat for specific people. Double-tap someone's message to react, copy, or reply. Double-tap your own to edit it. Share photos and videos, or run a quick poll to pick a date. Turn on push notifications in Settings so you never miss a message.",
-  },
-  {
-    Icon: HandsPraying,
-    title: 'Prayer Requests',
-    color: 'bg-sunrise/10 text-sunrise',
-    screenshot: '/screenshots/prayer-request.jpg',
-    alt: 'Prayer requests screen',
-    shortDesc: 'Every member has a prayer profile. Log requests under their name and look back months later to see what God has done.',
-    description: "Every member has a profile in the Prayer Requests tab. No need to type out names each time. Just find the person and write their request. Requests are saved to their profile so you can look back months later and see what God has done. There's something powerful about revisiting old prayers and seeing them answered.",
-  },
-  {
-    Icon: Cake,
-    title: 'Birthday Reminders',
-    color: 'bg-coral/10 text-coral',
-    screenshot: '/screenshots/home-screen.jpg',
-    alt: 'Home screen with birthday banner',
-    shortDesc: 'Upcoming birthdays show on the home screen with animations and a banner notification within 14 days. No one gets forgotten.',
-    description: "The home screen shows your group's upcoming birthdays so no one gets forgotten. Birthdays within 30 days show a special animation, and a banner notification appears at the top for anyone turning a year older within 14 days. Let's make sure every member feels seen and celebrated.",
-  },
-  {
+    day: 'Sunday',
     Icon: BookBookmark,
     title: 'Discussion Guide',
     color: 'bg-sunrise/10 text-sunrise',
     screenshot: '/screenshots/guide.jpg',
-    alt: 'Discussion guide screen',
-    shortDesc: "Link your church's weekly guide so every member can open it in one tap from the home screen.",
-    description: "A discussion guide section lives right on the home screen. If your church provides a weekly guide or your group creates its own, your admin can link it so every member can open it in one tap.",
+    alt: 'The Guide screen with this week’s reading, Luke 10:25–37, and three discussion questions',
+    shortDesc: 'This week’s questions go up, and everyone can open them in one tap before Thursday.',
+    description: 'After the sermon, this week’s reading and questions go up. Write them right in the app, upload a PDF, or link your church’s guide, and every member opens them in one tap. Past weeks stay there too.',
+  },
+  {
+    day: 'Monday',
+    Icon: HandsPraying,
+    title: 'Prayer Requests',
+    color: 'bg-sunrise/10 text-sunrise',
+    screenshot: '/screenshots/prayer-request.jpg',
+    alt: 'Maria’s prayer page, with a request marked answered after her mom’s surgery',
+    shortDesc: 'Maria asks for prayer before her mom’s surgery. A week later, the group sees it answered.',
+    description: 'Maria asks the group to pray for her mom’s surgery. Every member has their own prayer page, so requests don’t get buried in a chat, and when a prayer is answered, the whole group gets to see it.',
+  },
+  {
+    day: 'Tuesday',
+    Icon: ForkKnife,
+    title: 'Meal Sign-ups',
+    color: 'bg-jade/10 text-jade',
+    screenshot: '/screenshots/meal-signup.jpg',
+    alt: 'Taco Night sign-ups for Thursday: tortillas and seasoned beef claimed, rice and beans still open',
+    shortDesc: 'Taco Night fills up: tortillas, beef, dessert. No spreadsheet, no chasing people in a group text.',
+    description: 'Thursday is Taco Night, and the dishes are filling up. Set your meal list once and the app does the rest: everyone claims a dish, it moves to the next meal after you meet, and it cycles back when the list runs out.',
+  },
+  {
+    day: 'Wednesday',
+    Icon: ChatCircleDots,
+    title: 'Group Chat',
+    color: 'bg-sage/20 text-sage-700',
+    screenshot: '/screenshots/group-chat.jpg',
+    alt: 'The Thursday Night Group chat planning a Saturday hike and celebrating good news',
+    shortDesc: 'Plans for Saturday’s hike come together, and Maria shares good news.',
+    description: 'Plans for Saturday’s hike come together, and Maria shares that the surgery went well. There’s one chat for the whole group, plus direct messages and smaller threads, with photos, polls and notifications.',
+  },
+  {
+    day: 'Thursday',
+    Icon: Cake,
+    title: 'Your Home Screen',
+    color: 'bg-coral/10 text-coral',
+    screenshot: '/screenshots/home-screen.jpg',
+    alt: 'The home screen: an announcement, the latest message, someone to pray for, Thursday’s meal, Saturday’s hike and a birthday',
+    shortDesc: 'Everything for tonight on one screen: where you’re meeting, the meal, who to pray for, and Grace’s birthday.',
+    description: 'You walk in with everything sorted. Home shows where you’re meeting, tonight’s meal, who to pray for today, the next event and upcoming birthdays, so no one gets forgotten.',
+  },
+  {
+    day: 'Saturday',
+    Icon: CalendarCheck,
+    title: 'Serving Together',
+    color: 'bg-lagoon/10 text-lagoon-600',
+    screenshot: '/screenshots/service-signup.jpg',
+    alt: 'Sign-ups for care packages for Hope Shelter: supplies and cards claimed, packing and driving still open',
+    shortDesc: 'The group packs care packages for a local shelter, and everyone picks a part.',
+    description: 'Once a month the group serves together. Members pick what they’ll do, from picking up supplies to driving, just like meals. Set it to repeat each month, or add one-off projects as they come up.',
   },
 ]
 
@@ -200,16 +207,6 @@ export default function LandingPage() {
   const [activeSlide, setActiveSlide] = useState(0)
   const touchStartX = useRef(null)
   const reduceMotion = useReducedMotion()
-  // The hero video only shows on wide screens, so only load it there, and not for people who asked
-  // for less motion. Everyone else sees its first frame as a still image.
-  const [heroVideo, setHeroVideo] = useState(false)
-  useEffect(() => {
-    const wide = window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)')
-    const update = () => setHeroVideo(wide.matches)
-    update()
-    wide.addEventListener('change', update)
-    return () => wide.removeEventListener('change', update)
-  }, [])
 
   // Refs for GSAP targets
   const heroPhoneRef     = useRef(null)
@@ -571,30 +568,25 @@ export default function LandingPage() {
             </motion.div>
           </div>
 
-          {/* Hero phone — GSAP controls 3D tilt + parallax */}
-          <div className="hidden lg:flex flex-1 items-center justify-center">
+          {/* Hero phone — GSAP controls 3D tilt + parallax on desktop. On phones it sits under the
+              buttons, cropped to the top of the screen so the app shows without a long scroll. */}
+          <div className="flex flex-1 items-center justify-center">
             <div ref={heroPhoneRef} style={{ transformPerspective: 1200, willChange: 'transform' }}>
               <motion.div
                 animate={reduceMotion ? undefined : { y: [0, -12, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
               >
-                <div className="w-64 p-2.5 bg-stone-800 rounded-[2rem] shadow-2xl">
+                <div className="relative w-60 lg:w-64 p-2.5 bg-stone-800 rounded-[2rem] shadow-2xl max-h-[360px] lg:max-h-none overflow-hidden">
                   <div className="rounded-[1.5rem] overflow-hidden">
-                    {heroVideo ? (
-                      <video
-                        src="/videos/home-screen.mp4"
-                        poster="/screenshots/home-screen.jpg"
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        aria-hidden="true"
-                        className="w-full h-auto block"
-                      />
-                    ) : (
-                      <img src="/screenshots/home-screen.jpg" alt="" width="600" height="1304" loading="lazy" className="w-full h-auto block" />
-                    )}
+                    <img
+                      src="/screenshots/home-screen.jpg"
+                      alt="The Coveyspace home screen: this week's announcement, the latest chat message, someone to pray for, Thursday's meal and Saturday's hike"
+                      width="600"
+                      height="1298"
+                      className="w-full h-auto block"
+                    />
                   </div>
+                  <div aria-hidden="true" className="lg:hidden absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white via-white/80 to-transparent" />
                 </div>
               </motion.div>
             </div>
@@ -606,10 +598,10 @@ export default function LandingPage() {
       <section id="features" className="bg-white scroll-mt-16">
         <div className="px-6 pt-14 pb-8 text-center">
           <SplitHeading className="font-extrabold text-3xl sm:text-4xl text-stone-800 mb-2">
-            Everything your group needs.
+            A week in your group.
           </SplitHeading>
-          <FadeUp delay={0.3} className="lg:hidden">
-            <p className="text-stone-500 text-base">Swipe through what your group does together each week.</p>
+          <FadeUp delay={0.3}>
+            <p className="text-stone-500 text-base max-w-xl mx-auto">Follow one group, Thursday Night Group, from Sunday’s questions to Saturday’s service project.</p>
           </FadeUp>
         </div>
 
@@ -635,6 +627,7 @@ export default function LandingPage() {
                   <div className={`w-9 h-9 rounded-xl flex items-center justify-center mb-2.5 ${feature.color}`}>
                     <feature.Icon size={18} weight="fill" />
                   </div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-jade-700 mb-1">{feature.day}</p>
                   <h3 className="font-semibold text-xl text-stone-800 mb-2">{feature.title}</h3>
                   <p className="text-stone-500 text-sm leading-relaxed max-w-xs mx-auto">{feature.shortDesc}</p>
                 </div>
@@ -671,6 +664,7 @@ export default function LandingPage() {
                     <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-4 ${feature.color}`}>
                       <feature.Icon size={20} weight="fill" />
                     </div>
+                    <p className="text-sm font-bold uppercase tracking-wider text-jade-700 mb-1.5">{feature.day}</p>
                     <h3 className="font-semibold text-2xl sm:text-3xl text-stone-800 mb-3">{feature.title}</h3>
                     <p className="text-stone-500 text-sm leading-relaxed max-w-md">{feature.description}</p>
                   </div>
