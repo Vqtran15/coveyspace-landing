@@ -15,32 +15,32 @@ const SIGNUP_URL = 'https://app.coveyspace.com/login?tab=signup'
 const CONTACT_URL = 'mailto:hello@coveyspace.com?subject=' + encodeURIComponent('Coveyspace for our church')
 const PAGE_URL = 'https://www.coveyspace.com/churches'
 const TITLE = 'Coveyspace for Churches — Small Group App That Works with Planning Center'
-const DESCRIPTION = 'Give every small group one place for meals, prayer and chat, link them to your church, and send announcements to every group at once. Works with Planning Center. Free for groups and churches.'
+const DESCRIPTION = 'Give every small group one place for meals, prayer and chat. Link them to your church and send announcements to every group at once. Works with Planning Center and is free for groups and churches.'
 
 const FOR_GROUPS = [
   { Icon: ForkKnife,      title: 'Meals that organize themselves', desc: 'Weekly meal sign-ups that move to the next meal on their own, so no one has to run a spreadsheet or chase people in a group text.' },
   { Icon: HandsPraying,   title: 'Prayer that doesn’t get lost',   desc: 'Every member has a prayer page the group can look back on, instead of requests buried in a group text.' },
-  { Icon: ChatCircleDots, title: 'A chat that isn’t anyone’s phone number', desc: 'A main group chat, direct messages, photos and polls, inside the same app as everything else.' },
-  { Icon: BookOpenText,   title: 'This week’s questions, one tap away', desc: 'Post your sermon discussion questions or a study guide, and every member opens them from the home screen.' },
+  { Icon: ChatCircleDots, title: 'A chat that isn’t anyone’s phone number', desc: 'A main group chat, direct messages, photos and polls live in the same app as everything else.' },
+  { Icon: BookOpenText,   title: 'This week’s questions, one tap away', desc: 'Post sermon discussion questions or a study guide, and every member can open it from the home screen.' },
 ]
 
 const FOR_CHURCH = [
   { Icon: LinkSimple,       title: 'Link every group with one code', desc: 'Share your Church Code with group leaders. They enter it once and their group is part of your church.' },
-  { Icon: Megaphone,        title: 'Announcements that reach every group', desc: 'Send a message to every member of every group at once, or to group leaders only in their own channel.' },
+  { Icon: Megaphone,        title: 'Announcements that reach every group', desc: 'Message every member of every group at once, or reach just the leaders in their own channel.' },
   { Icon: ArrowsClockwise,  title: 'Works with Planning Center', desc: 'Connect Planning Center to invite people from your People list or import a whole group in one step. New members can be added back to a Planning Center group automatically if you turn that on.' },
-  { Icon: ChartBar,         title: 'See which groups are thriving', desc: 'How many groups and members you have, and which groups are active or have gone quiet, so you know who to check in on.' },
+  { Icon: ChartBar,         title: 'See which groups are thriving', desc: 'See how many groups and members you have and which groups have gone quiet, so you know who to check in on.' },
 ]
 
 const PILOT_STEPS = [
   { title: 'Send a quick email', desc: 'Tell me how your groups run today and what you’d like help with. I’ll reply personally.' },
-  { title: 'Start with a few groups', desc: 'Pick 3 to 5 groups, like ones just forming. I set up your church and help their leaders get going.' },
-  { title: 'Look back together', desc: 'After 6 to 8 weeks, we look honestly at what worked and what didn’t, and you decide what’s next.' },
+  { title: 'Start with a few groups', desc: 'Pick 3 to 5 groups, such as ones just forming. I’ll set up your church and help their leaders get going.' },
+  { title: 'Look back together', desc: 'After 6 to 8 weeks we’ll look honestly at what worked, and you decide what’s next.' },
 ]
 
 const QUESTIONS = [
   { q: 'What does it cost?', a: 'Coveyspace is free for small groups and the churches they belong to. There’s no subscription and no contract.' },
-  { q: 'Do we have to stop using Planning Center?', a: 'No. Keep using Planning Center to list groups and sign people up. Coveyspace is where each group stays connected during the week, and it can read your Planning Center people and groups to make inviting easier.' },
-  { q: 'Who can see what?', a: 'Each group’s chats, prayer requests and meals are visible only to that group’s members. As a church admin you see your groups, their size and how active they are, and you can send announcements. You don’t see anyone’s messages or prayer requests. We never sell data or share it with advertisers.' },
+  { q: 'Do we have to stop using Planning Center?', a: 'No. Keep using Planning Center to list groups and sign people up. Coveyspace is where each group stays connected during the week. It can also read your Planning Center people and groups to make inviting easier.' },
+  { q: 'Who can see what?', a: 'Each group’s chats, prayer requests and meals are visible only to that group’s members. As a church admin, you see each group’s size and activity and can send announcements. You don’t see anyone’s messages or prayer requests. We never sell data or share it with advertisers.' },
   { q: 'How much work is it for group leaders?', a: 'Setting up a group takes a couple of minutes. The leader shares an invite code, and members join from any phone or computer. There’s nothing to download from an app store.' },
 ]
 
@@ -112,7 +112,7 @@ export default function ChurchesPage() {
               Help every group care for each other between Sundays.
             </motion.h1>
             <motion.p {...rise(2)} className="text-lg text-stone-600 leading-relaxed max-w-2xl mx-auto mb-8">
-              Planning Center gets people into a group. Coveyspace is where the group lives during the week: meals, prayer, chat and this week’s questions, in one place. Your church links every group and can reach all of them at once.
+              Planning Center gets people into a group. Coveyspace is where that group lives during the week, with meals, prayer, chat and this week’s questions in one place. Your church can link every group and reach all of them at once.
             </motion.p>
             <motion.div {...rise(3)} className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
               <a
@@ -132,7 +132,7 @@ export default function ChurchesPage() {
         <section aria-labelledby="for-groups" className="px-6 py-14 lg:py-20">
           <div className="max-w-5xl mx-auto">
             <h2 id="for-groups" className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-3 text-center">What your groups get</h2>
-            <p className="text-stone-600 text-center max-w-2xl mx-auto mb-10">The things group leaders juggle in group texts and spreadsheets today, in one app every member can use.</p>
+            <p className="text-stone-600 text-center max-w-2xl mx-auto mb-10">Everything leaders juggle in group texts and spreadsheets today, now in one app every member can use.</p>
             <div className="grid sm:grid-cols-2 gap-5">
               {FOR_GROUPS.map(c => <Card key={c.title} {...c} />)}
             </div>
@@ -143,7 +143,7 @@ export default function ChurchesPage() {
         <section aria-labelledby="for-church" className="px-6 py-14 lg:py-20 bg-stone-50">
           <div className="max-w-5xl mx-auto">
             <h2 id="for-church" className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-3 text-center">What your church gets</h2>
-            <p className="text-stone-600 text-center max-w-2xl mx-auto mb-10">One view of all your groups, and a way to reach them, without replacing the tools you already use.</p>
+            <p className="text-stone-600 text-center max-w-2xl mx-auto mb-10">See all your groups in one place and reach them without replacing the tools you already use.</p>
             <div className="grid sm:grid-cols-2 gap-5">
               {FOR_CHURCH.map(c => <Card key={c.title} {...c} />)}
             </div>
@@ -175,7 +175,7 @@ export default function ChurchesPage() {
           <div className="max-w-3xl mx-auto bg-jade-50 rounded-2xl p-7 sm:p-9">
             <h2 id="founder" className="font-display font-normal text-xl text-stone-800 mb-3">Built inside a small group</h2>
             <p className="text-stone-700 leading-relaxed">
-              I’m Vuong, and I built Coveyspace for my own community group at Bridgetown Church in Portland, where my wife and I coordinate meals. Bridgetown now suggests it to its community groups. I’d love to help your groups spend less time coordinating and more time with each other.
+              I’m Vuong. I built Coveyspace for my own community group at Bridgetown Church in Portland, where my wife and I coordinate meals. Bridgetown now suggests it to its groups, and I’d love to help yours spend less time coordinating and more time with each other.
             </p>
           </div>
         </section>

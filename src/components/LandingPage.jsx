@@ -22,17 +22,17 @@ const EASE_SPRING = [0.25, 0.46, 0.45, 0.94]
 
 // ── Also included (after the tour; the tour covers the main features with screenshots) ──
 const EXTRAS = [
-  { Icon: CalendarStar, title: 'Events',          desc: "One-off gatherings with one-tap RSVP: going, maybe, or can't go." },
-  { Icon: BookOpenText, title: 'Bible',           desc: 'Read in the app, search any passage, and keep the ones you’re studying close.' },
+  { Icon: CalendarStar, title: 'Events',          desc: "One-off gatherings with one-tap RSVPs: going, maybe or can’t go." },
+  { Icon: BookOpenText, title: 'Bible',           desc: 'Read in the app, search any passage and save the ones you’re studying.' },
   { Icon: Books,        title: 'Library',         desc: 'A shared shelf for study PDFs, notes and anything the group keeps coming back to.' },
   { Icon: HandCoins,    title: 'Giving link',     desc: 'Your church’s giving page, one tap from the home screen.' },
   { Icon: UsersThree,   title: 'More than one group', desc: 'In a men’s group and a couples group? Switch between them anytime.' },
-  { Icon: ShieldCheck,  title: 'Admin controls',  desc: 'Invite with a code, manage members, and turn off anything you don’t use.' },
+  { Icon: ShieldCheck,  title: 'Admin controls',  desc: 'Invite with a code, manage members and turn off anything you don’t use.' },
 ]
 
 // ── For churches (a short band; the full story is on /churches) ──
 const CHURCH_POINTS = [
-  { Icon: Megaphone,       text: 'Link every group with one code and send announcements to all of them, or just to leaders' },
+  { Icon: Megaphone,       text: 'Link every group with one code and send announcements to everyone or just to leaders' },
   { Icon: ArrowsClockwise, text: 'Works with Planning Center: invite people and bring in whole groups' },
 ]
 
@@ -46,8 +46,8 @@ const FEATURE_TOUR = [
     color: 'bg-sunrise/10 text-sunrise',
     screenshot: '/screenshots/guide.jpg',
     alt: 'The Guide screen with this week’s reading, Luke 10:25–37, and three discussion questions',
-    shortDesc: 'This week’s questions go up, and everyone can open them in one tap before Thursday.',
-    description: 'After the sermon, this week’s reading and questions go up. Write them right in the app, upload a PDF, or link your church’s guide, and every member opens them in one tap. Past weeks stay there too.',
+    shortDesc: 'This week’s questions go up so everyone can read them before Thursday.',
+    description: 'After the sermon, this week’s reading and questions go up. Write them in the app, upload a PDF or link your church’s guide. Every member opens them in one tap, and past weeks stay there too.',
   },
   {
     day: 'Monday',
@@ -57,7 +57,7 @@ const FEATURE_TOUR = [
     screenshot: '/screenshots/prayer-request.jpg',
     alt: 'Maria’s prayer page, with a request marked answered after her mom’s surgery',
     shortDesc: 'Maria asks for prayer before her mom’s surgery. A week later, the group sees it answered.',
-    description: 'Maria asks the group to pray for her mom’s surgery. Every member has their own prayer page, so requests don’t get buried in a chat, and when a prayer is answered, the whole group gets to see it.',
+    description: 'Maria asks the group to pray for her mom’s surgery. Every member has their own prayer page, so requests never get buried in a chat. When a prayer is answered, the whole group gets to see it.',
   },
   {
     day: 'Tuesday',
@@ -66,8 +66,8 @@ const FEATURE_TOUR = [
     color: 'bg-jade/10 text-jade',
     screenshot: '/screenshots/meal-signup.jpg',
     alt: 'Taco Night sign-ups for Thursday: tortillas and seasoned beef claimed, rice and beans still open',
-    shortDesc: 'Taco Night fills up: tortillas, beef, dessert. No spreadsheet, no chasing people in a group text.',
-    description: 'Thursday is Taco Night, and the dishes are filling up. Set your meal list once and the app does the rest: everyone claims a dish, it moves to the next meal after you meet, and it cycles back when the list runs out.',
+    shortDesc: 'Taco Night fills up with tortillas, beef and dessert, without a spreadsheet or a single reminder text.',
+    description: 'Thursday is Taco Night and the dishes are filling up. Set your meal list once and the app does the rest. Everyone claims a dish, the next meal comes up after you meet, and the list starts over when it runs out.',
   },
   {
     day: 'Wednesday',
@@ -77,7 +77,7 @@ const FEATURE_TOUR = [
     screenshot: '/screenshots/group-chat.jpg',
     alt: 'The Thursday Night Group chat planning a Saturday hike and celebrating good news',
     shortDesc: 'Plans for Saturday’s hike come together, and Maria shares good news.',
-    description: 'Plans for Saturday’s hike come together, and Maria shares that the surgery went well. There’s one chat for the whole group, plus direct messages and smaller threads, with photos, polls and notifications.',
+    description: 'Plans for Saturday’s hike come together, and Maria shares that the surgery went well. The whole group shares one chat, with direct messages and smaller threads when you need them. Photos, polls and notifications are built in.',
   },
   {
     day: 'Thursday',
@@ -86,8 +86,8 @@ const FEATURE_TOUR = [
     color: 'bg-coral/10 text-coral',
     screenshot: '/screenshots/home-screen.jpg',
     alt: 'The home screen: an announcement, the latest message, someone to pray for, Thursday’s meal, Saturday’s hike and a birthday',
-    shortDesc: 'Everything for tonight on one screen: where you’re meeting, the meal, who to pray for, and Grace’s birthday.',
-    description: 'You walk in with everything sorted. Home shows where you’re meeting, tonight’s meal, who to pray for today, the next event and upcoming birthdays, so no one gets forgotten.',
+    shortDesc: 'Everything for tonight is on one screen: where you’re meeting, the meal, who to pray for and Grace’s birthday.',
+    description: 'You walk in with everything sorted. The home screen shows where you’re meeting, tonight’s meal and who to pray for today. Upcoming events and birthdays are there too, so no one is forgotten.',
   },
   {
     day: 'Saturday',
@@ -96,8 +96,8 @@ const FEATURE_TOUR = [
     color: 'bg-lagoon/10 text-lagoon-600',
     screenshot: '/screenshots/service-signup.jpg',
     alt: 'Sign-ups for care packages for Hope Shelter: supplies and cards claimed, packing and driving still open',
-    shortDesc: 'The group packs care packages for a local shelter, and everyone picks a part.',
-    description: 'Once a month the group serves together. Members pick what they’ll do, from picking up supplies to driving, just like meals. Set it to repeat each month, or add one-off projects as they come up.',
+    shortDesc: 'The group packs care packages for a local shelter, and everyone picks a job.',
+    description: 'Once a month the group serves together. Just like with meals, members pick a job, from picking up supplies to driving. Set it to repeat monthly or add one-off projects as they come up.',
   },
 ]
 
@@ -105,32 +105,32 @@ const FEATURE_TOUR = [
 const STEPS = [
   { step: '1', title: 'Create your group',    desc: "Sign up at coveyspace.com and name your group. You'll instantly get a 6-character invite code." },
   { step: '2', title: 'Invite your members',  desc: 'Share the invite code with your group. Members sign up and enter the code to join.' },
-  { step: '3', title: 'Start coordinating',   desc: 'Meals, schedules, chat, prayer, birthdays. Everything is ready the moment your group joins.' },
+  { step: '3', title: 'Start coordinating',   desc: 'Meals, schedules, chat, prayer and birthdays are ready the moment your group joins.' },
 ]
 
 // ── What makes Coveyspace different ───────────────────
 const DIFF_CARDS = [
   {
     label: 'Small group focus',
-    title: 'Built for your small group, not another church management tool',
-    desc: 'Coveyspace is built for the group itself, and it’s free for groups. Any group leader can get started in minutes, without church admin approval or a software subscription.',
+    title: 'Made for your small group, not the whole church',
+    desc: 'Coveyspace is built for the group itself and is free for groups. Any leader can start in minutes without church approval or a subscription.',
   },
   {
     label: 'Two-way community',
-    title: 'Members connect with each other, not just receive messages',
-    desc: 'Every member can post prayer requests, claim meal spots, sign up to serve, and message each other directly. A shared home for your group, not a one-way announcement tool.',
+    title: 'Members talk with each other instead of just receiving messages',
+    desc: 'Every member can post prayer requests, claim a dish, sign up to serve and message each other. It’s a shared home for your group, not a one-way announcement tool.',
   },
   {
     label: 'Built for coordination',
-    title: 'More than a group chat, organized for how small groups run',
-    desc: 'A group chat is great for talking. Coveyspace gives everything else a home: who’s bringing what, who’s serving, and who needs prayer, organized the way a small group runs week to week.',
+    title: 'More than a group chat',
+    desc: 'A group chat is great for talking. Coveyspace gives everything else a home, from who’s bringing what to who needs prayer, organized the way a small group runs each week.',
   },
 ]
 
 // ── Install ───────────────────────────────────────────
 const BENEFITS = [
-  { Icon: ArrowsOut,    title: 'Full-screen experience', desc: 'No browser bar taking up space. The app fills your whole screen just like a native app.' },
-  { Icon: DeviceMobile, title: 'Home screen shortcut',   desc: 'Tap the Coveyspace icon on your home screen and go straight in, no typing a URL.' },
+  { Icon: ArrowsOut,    title: 'Full-screen experience', desc: 'No browser bar in the way. The app fills your whole screen like any other app.' },
+  { Icon: DeviceMobile, title: 'Home screen shortcut',   desc: 'Tap the Coveyspace icon on your home screen and go straight in without typing an address.' },
   { Icon: Lightning,    title: 'Faster loads',           desc: 'Installed web apps cache resources locally so the app opens instantly, even on slow connections.' },
   { Icon: Browser,      title: 'No app store needed',    desc: "There's nothing to download or update. Improvements roll out automatically in the background." },
 ]
@@ -152,13 +152,13 @@ const ANDROID_STEPS = [
 // ── FAQ ───────────────────────────────────────────────
 const FAQS = [
   { q: 'Is Coveyspace free?', a: 'Yes. Coveyspace is free for small groups and the churches they belong to. There’s no subscription, and you don’t need a credit card to sign up.' },
-  { q: "Is my group's data private?",   a: 'Yes. Your messages, prayer requests, birthdays, and all other content are visible only to members of your group. We never sell your data or share it with advertisers.' },
-  { q: 'How many people can be in a group?', a: 'There is no hard limit. Coveyspace works well for small groups of 5–6 people and scales comfortably to larger groups of 30 or more.' },
+  { q: "Is my group's data private?",   a: 'Yes. Your messages, prayer requests, birthdays and everything else are visible only to members of your group. We never sell your data or share it with advertisers.' },
+  { q: 'How many people can be in a group?', a: 'There’s no hard limit. Coveyspace works well for groups of 5 or 6 and scales comfortably to 30 or more.' },
   { q: "Can we turn off features we don't use?", a: "Yes. Admins can toggle any feature on or off from the Admin Settings panel. Don't need prayer requests or service schedules? Turn them off and keep your group's space simple." },
-  { q: 'What devices does it work on?', a: 'Any phone, tablet or computer with a modern browser: iPhone, Android, iPad, Mac and PC. There’s nothing to download from an app store, and you can add it to your home screen so it opens like an app.' },
-  { q: 'Can a church manage multiple small groups in Coveyspace?', a: "Yes. A church links its groups with one Church Code, sends announcements to every group or just to leaders, and can connect Planning Center to invite people and bring in whole groups. Each group keeps its own private chat, meals and prayer requests. There's more on the For churches page." },
+  { q: 'What devices does it work on?', a: 'Any phone, tablet or computer with a modern browser: iPhone, Android, iPad, Mac and PC. There’s nothing to download from an app store. Add it to your home screen and it opens like an app.' },
+  { q: 'Can a church manage multiple small groups in Coveyspace?', a: "Yes. A church links its groups with one Church Code and can send announcements to every group or just to leaders. It can also connect Planning Center to invite people and bring in whole groups. Each group keeps its own private chat, meals and prayer requests. There's more on the For churches page." },
   { q: 'How is Coveyspace different from Planning Center or Church Center?', a: "Planning Center is church management software for a whole congregation: people, giving, check-ins and volunteer scheduling, with Church Center as its app for members. It's great at getting people into a group. Coveyspace is built for what the group does together after that: sharing meals, praying for one another and staying in touch during the week. The two work side by side." },
-  { q: 'How is this different from Flocknote or a group text?', a: "Flocknote is an outbound communication tool, great for email and text blasts to people who may not open an app. A group text works for quick messages. Coveyspace is a two-way community space where members post prayer requests, claim meal spots, sign up to serve, track birthdays, and message one another. It replaces the group text, the Google Sheet signup, and the prayer request chain, organized specifically for how a small group functions week to week." },
+  { q: 'How is this different from Flocknote or a group text?', a: "Flocknote is an outbound communication tool, great for email and text blasts to people who may not open an app. A group text works for quick messages. Coveyspace is a two-way space where members post prayer requests, claim a dish, sign up to serve and message one another. It replaces the group text, the sign-up spreadsheet and the prayer chain with one place built for how a small group runs each week." },
 ]
 
 // ── GSAP SplitText heading ─────────────────────────────
@@ -474,7 +474,7 @@ export default function LandingPage() {
     applicationCategory: 'LifestyleApplication',
     operatingSystem: 'Web, iOS, Android',
     url: 'https://www.coveyspace.com',
-    description: 'Community group app for meal signups, events with RSVP, service schedules, group chat, prayer requests, birthday reminders, discussion guides, and church-wide broadcasts across multiple groups.',
+    description: 'Small group app for meal sign-ups, events, service schedules, group chat, prayer requests, birthday reminders, discussion guides and church-wide announcements.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   }
 
@@ -492,17 +492,17 @@ export default function LandingPage() {
     <div className={`min-h-screen bg-white font-sans transition-[opacity,transform] duration-300 ease-in-out ${leaving ? 'opacity-0 translate-y-3' : 'opacity-100'}`}>
       <Helmet>
         <title>Coveyspace — Community Group App for Meals, Prayer &amp; Chat</title>
-        <meta name="description" content="The all-in-one app for church small groups, house churches, Bible study groups, and Christian community groups. Meal signups, group chat, prayer requests, discussion guides, and more." />
+        <meta name="description" content="The all-in-one app for church small groups, house churches and Bible study groups. Meal sign-ups, group chat, prayer requests, discussion guides and more." />
         <link rel="canonical" href="https://www.coveyspace.com" />
         <meta property="og:url" content="https://www.coveyspace.com" />
         <meta property="og:title" content="Coveyspace — Community Group App for Meals, Prayer & Chat" />
-        <meta property="og:description" content="Automated meal signups, events with RSVP, service schedules, group chat, prayer requests, birthday reminders, and discussion guides, all in one app for your small group or house church." />
+        <meta property="og:description" content="Meal sign-ups, events, service schedules, group chat, prayer requests and discussion guides in one app for your small group or house church." />
         <meta property="og:image" content="https://www.coveyspace.com/og-image.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Coveyspace — Community Group App for Meals, Prayer & Chat" />
-        <meta name="twitter:description" content="Automated meal signups, events with RSVP, service schedules, group chat, prayer requests, birthday reminders, and discussion guides, all in one app for your small group or house church." />
+        <meta name="twitter:description" content="Meal sign-ups, events, service schedules, group chat, prayer requests and discussion guides in one app for your small group or house church." />
         <meta name="twitter:image" content="https://www.coveyspace.com/og-image.png" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
         <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
@@ -537,7 +537,7 @@ export default function LandingPage() {
               transition={{ duration: 0.55, delay: 0.28, ease: EASE_SPRING }}
               className="text-stone-500 text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8"
             >
-              Meal sign-ups, prayer requests, group chat and more, made for church small groups, house churches and Bible study groups. Free for groups, and ready in minutes.
+              Meal sign-ups, prayer requests and group chat in one app made for church small groups, house churches and Bible study groups. It’s free for groups and ready in minutes.
             </motion.p>
 
             <motion.div
@@ -812,9 +812,9 @@ export default function LandingPage() {
 
           <div className="flex flex-col gap-5 text-stone-600 text-[1.0625rem] leading-relaxed">
             {[
-              "Hello, my name is Vuong, founder of Coveyspace. My wife and I serve as the meal coordinators for our Community Group at Bridgetown Church, where we share weekly meals, dive into discussion guides, and practice a monthly service rhythm. We love serving our community, but the weekly coordination was getting tough.",
-              "Having built web apps before, I realized I could use my skills to solve this problem for our group. I started by building out a meals section, but quickly realized I could bring everything into one place including chat, birthday reminders, prayer requests, service schedules, and discussion guides.",
-              "My hope is that Coveyspace helps your community group, church small group, house church, or Bible study group stay organized, so you can spend less time coordinating and more time focusing on spiritual formation.",
+              "Hi, I’m Vuong, the founder of Coveyspace. My wife and I are the meal coordinators for our community group at Bridgetown Church. Each week we share a meal and work through a discussion guide, and once a month we serve together. We love it, but the weekly coordination was getting hard.",
+              "I’d built web apps before, so I set out to solve the problem for our group. I started with meals and soon realized everything else could live in the same place: chat, prayer requests, birthdays, service schedules and discussion guides.",
+              "My hope is that Coveyspace keeps your group organized so you can spend less time coordinating and more time on spiritual formation.",
             ].map((text, i) => (
               <FadeUp key={i} delay={i * 0.1} className="story-para">
                 <p>{text}</p>
@@ -836,7 +836,7 @@ export default function LandingPage() {
             </SplitHeading>
             <FadeUp delay={0.2}>
               <p className="text-stone-500 text-base max-w-xl mx-auto">
-                Coveyspace is a web app with no app store required. Add it to your home screen in seconds for the full native experience.
+                Coveyspace is a web app, so there’s no app store involved. Add it to your home screen in seconds and it works like any other app.
               </p>
             </FadeUp>
           </div>
@@ -996,7 +996,7 @@ export default function LandingPage() {
           </SplitHeading>
           <FadeUp delay={0.2}>
             <p className="text-stone-500 text-sm leading-relaxed mb-6">
-              Whether you're a pastor, group leader, or just curious. Reach out and I'll get back to you.
+              Whether you’re a pastor, a group leader or just curious, send me a note and I’ll get back to you.
             </p>
             <motion.a
               href="mailto:hello@coveyspace.com"
