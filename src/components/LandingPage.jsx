@@ -9,7 +9,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
-import { Link } from 'react-router-dom'
+import PageLink from './PageLink.jsx'
 import Nav from './Nav.jsx'
 import { trackSignupClick } from '../lib/analytics'
 import Footer from './Footer.jsx'
@@ -516,7 +516,7 @@ export default function LandingPage() {
         <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-12 lg:gap-10">
 
           <div className="flex-1 lg:flex-[3] text-center lg:text-left">
-            <h1 className="font-extrabold text-5xl sm:text-6xl lg:text-7xl text-stone-900 leading-tight mb-3">
+            <h1 className="font-display font-normal text-[2.6rem] sm:text-6xl lg:text-7xl text-stone-900 leading-tight mb-3">
               {['One place for your', 'whole group.'].map((line, li) => (
                 <div key={li} style={{ overflow: 'hidden', paddingBottom: '0.12em', marginBottom: '-0.12em' }}>
                   <motion.span
@@ -525,7 +525,7 @@ export default function LandingPage() {
                     transition={{ duration: 0.9, delay: 0.08 + li * 0.18, ease: [0.22, 1, 0.36, 1] }}
                     style={{ display: 'block' }}
                   >
-                    {line}
+                    {li === 1 ? <><em className="italic text-jade-700">whole</em> group.</> : line}
                   </motion.span>
                 </div>
               ))}
@@ -554,7 +554,7 @@ export default function LandingPage() {
                 whileTap={{ scale: 0.97 }}
                 animate={{ scale: [1, 1.06, 1] }}
                 transition={{ delay: 2.5, duration: 0.55, ease: 'easeInOut', times: [0, 0.5, 1] }}
-                className="inline-flex items-center gap-2 px-7 py-3.5 bg-jade text-white font-semibold rounded-2xl text-base hover:bg-jade-700 transition-colors shadow-md disabled:opacity-60 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-2 px-7 py-3.5 bg-jade-700 text-white font-semibold uppercase tracking-[0.08em] text-sm rounded-md hover:bg-stone-800 transition-colors shadow-md disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 Sign up for free <ArrowRight size={18} weight="bold" />
               </motion.button>
@@ -563,7 +563,7 @@ export default function LandingPage() {
               </a>
               </div>
               <p className="text-sm text-stone-600 max-w-md">
-                Made by a small group meal coordinator in Portland, and suggested to the community groups at Bridgetown Church.
+                Made by a small group meal coordinator in Portland, OR
               </p>
             </motion.div>
           </div>
@@ -597,7 +597,7 @@ export default function LandingPage() {
       {/* ── App Tour ─────────────────────────────────── */}
       <section id="features" className="bg-white scroll-mt-16">
         <div className="px-6 pt-14 pb-8 text-center">
-          <SplitHeading className="font-extrabold text-3xl sm:text-4xl text-stone-800 mb-2">
+          <SplitHeading className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-2">
             A week in your group.
           </SplitHeading>
           <FadeUp delay={0.3}>
@@ -699,7 +699,7 @@ export default function LandingPage() {
       {/* ── Also included + for churches ─────────────── */}
       <section aria-labelledby="extras" className="px-6 pt-6 pb-20 bg-white">
         <div className="max-w-5xl mx-auto">
-          <h2 id="extras" className="font-bold text-xl text-stone-800 mb-5 text-center">Also included</h2>
+          <h2 id="extras" className="font-display font-normal text-xl text-stone-800 mb-5 text-center">Also included</h2>
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
             {EXTRAS.map(({ Icon, title, desc }) => (
               <li key={title} className="flex gap-3.5">
@@ -716,7 +716,7 @@ export default function LandingPage() {
 
           <div className="mt-12 rounded-2xl bg-jade-50 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-10">
             <div className="flex-1">
-              <h2 className="font-bold text-xl text-stone-800 mb-3">Leading groups across a whole church?</h2>
+              <h2 className="font-display font-normal text-xl text-stone-800 mb-3">Leading groups across a whole church?</h2>
               <ul className="space-y-2">
                 {CHURCH_POINTS.map(({ Icon, text }) => (
                   <li key={text} className="flex gap-2.5 text-stone-700">
@@ -726,9 +726,9 @@ export default function LandingPage() {
                 ))}
               </ul>
             </div>
-            <Link to="/churches" className="inline-flex items-center justify-center gap-2 self-start lg:self-center px-5 py-3 rounded-xl bg-white border border-stone-200 font-semibold text-stone-800 hover:border-stone-300 transition-colors">
+            <PageLink to="/churches" className="inline-flex items-center justify-center gap-2 self-start lg:self-center px-5 py-3 rounded-xl bg-white border border-stone-200 font-semibold text-stone-800 hover:border-stone-300 transition-colors">
               Coveyspace for churches <ArrowRight size={16} weight="bold" aria-hidden="true" />
-            </Link>
+            </PageLink>
           </div>
         </div>
       </section>
@@ -737,7 +737,7 @@ export default function LandingPage() {
       <section className="px-6 py-20 bg-stone-50">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-14">
-            <SplitHeading className="font-extrabold text-3xl sm:text-4xl text-stone-800 mb-3">
+            <SplitHeading className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-3">
               Up and running in minutes.
             </SplitHeading>
           </div>
@@ -754,7 +754,7 @@ export default function LandingPage() {
               <div key={step} className="flex flex-col items-center text-center">
                 <div
                   ref={el => { stepNumRefs.current[i] = el }}
-                  className="w-10 h-10 rounded-full bg-jade text-white font-bold text-lg flex items-center justify-center mb-4 shrink-0 relative z-10"
+                  className="w-10 h-10 rounded-full bg-jade-700 text-white font-display text-xl flex items-center justify-center mb-4 shrink-0 relative z-10"
                 >
                   {step}
                 </div>
@@ -773,7 +773,7 @@ export default function LandingPage() {
         <div ref={diffBlobRef} aria-hidden="true" className="absolute -right-40 -top-40 w-[560px] h-[560px] rounded-full bg-jade/[0.06] pointer-events-none" />
         <div className="max-w-4xl mx-auto relative">
           <div className="text-center mb-12">
-            <SplitHeading className="font-extrabold text-3xl sm:text-4xl text-stone-800 mb-3">
+            <SplitHeading className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-3">
               What makes Coveyspace different.
             </SplitHeading>
             <FadeUp delay={0.3}>
@@ -805,7 +805,7 @@ export default function LandingPage() {
       <section ref={storyRef} id="about" className="px-6 py-20 bg-white">
         <div className="max-w-2xl mx-auto">
           <div className="text-center mb-10">
-            <SplitHeading className="font-extrabold text-3xl sm:text-4xl text-stone-800">
+            <SplitHeading className="font-display font-normal text-3xl sm:text-4xl text-stone-800">
               Our Story
             </SplitHeading>
           </div>
@@ -831,7 +831,7 @@ export default function LandingPage() {
       <section id="install" className="px-6 py-20 bg-stone-50">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
-            <SplitHeading className="font-extrabold text-3xl sm:text-4xl text-stone-800 mb-4">
+            <SplitHeading className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-4">
               Use it like an app.
             </SplitHeading>
             <FadeUp delay={0.2}>
@@ -915,7 +915,7 @@ export default function LandingPage() {
       {/* ── FAQ ───────────────────────────────────────── */}
       <section className="px-6 pt-20 pb-28 bg-white">
         <div className="max-w-2xl mx-auto">
-          <SplitHeading className="font-extrabold text-3xl sm:text-4xl text-stone-800 text-center mb-10">
+          <SplitHeading className="font-display font-normal text-3xl sm:text-4xl text-stone-800 text-center mb-10">
             Common questions.
           </SplitHeading>
 
@@ -968,7 +968,7 @@ export default function LandingPage() {
       >
         <div aria-hidden="true" className="absolute -left-32 -bottom-32 w-[480px] h-[480px] rounded-full bg-white/[0.05] pointer-events-none" />
         <div className="cta-content max-w-4xl mx-auto relative">
-          <SplitHeading className="font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white mb-6">
+          <SplitHeading className="font-display font-normal text-4xl sm:text-5xl lg:text-6xl text-white mb-6">
             Bring your whole group together.
           </SplitHeading>
           <motion.button
@@ -976,7 +976,7 @@ export default function LandingPage() {
             disabled={leaving}
             whileHover={{ scale: 1.03, transition: { type: 'spring', stiffness: 400, damping: 25 } }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-jade font-semibold rounded-2xl text-base hover:bg-jade-50 transition-colors shadow-lg disabled:opacity-60 disabled:cursor-not-allowed"
+            className="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-jade-700 font-semibold uppercase tracking-[0.08em] text-sm rounded-md hover:bg-jade-50 transition-colors shadow-lg disabled:opacity-60 disabled:cursor-not-allowed"
           >
             Sign up for free <ArrowRight size={18} weight="bold" />
           </motion.button>
@@ -991,7 +991,7 @@ export default function LandingPage() {
               <EnvelopeSimple size={24} weight="fill" className="text-jade" />
             </div>
           </FadeUp>
-          <SplitHeading className="font-extrabold text-3xl sm:text-4xl text-stone-800 mb-3">
+          <SplitHeading className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-3">
             Have questions?
           </SplitHeading>
           <FadeUp delay={0.2}>
@@ -1002,7 +1002,7 @@ export default function LandingPage() {
               href="mailto:hello@coveyspace.com"
               whileHover={{ scale: 1.03, transition: { type: 'spring', stiffness: 400, damping: 25 } }}
               whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-2 px-6 py-3 bg-jade hover:bg-jade-700 text-white font-semibold rounded-2xl text-sm transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-jade-700 hover:bg-stone-800 text-white font-semibold uppercase tracking-[0.08em] text-sm rounded-md transition-colors"
             >
               <EnvelopeSimple size={16} weight="bold" />
               hello@coveyspace.com

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import PageLink from './PageLink.jsx'
 import { List, X } from '@phosphor-icons/react'
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
 import { trackSignupClick } from '../lib/analytics'
@@ -44,7 +44,7 @@ export default function Nav() {
         />
 
         <div className="max-w-6xl mx-auto flex items-center justify-between">
-          <Link to="/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-2.5">
+          <PageLink to="/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-2.5">
             {/* Logo icon with hover spring */}
             <motion.div
               whileHover={{ scale: 1.08, transition: { type: 'spring', stiffness: 400, damping: 20 } }}
@@ -55,18 +55,18 @@ export default function Nav() {
               </svg>
             </motion.div>
             <span className="text-2xl font-bold text-stone-800 tracking-tight">Coveyspace</span>
-          </Link>
+          </PageLink>
 
           {/* Desktop links */}
           <div className="hidden sm:flex items-center gap-1">
-            <Link to="/churches" className="px-3 py-2 text-sm font-semibold text-stone-600 hover:text-stone-900 transition-colors">
+            <PageLink to="/churches" className="px-3 py-2 text-sm font-semibold text-stone-600 hover:text-stone-900 transition-colors">
               For churches
-            </Link>
+            </PageLink>
             <motion.button
               onClick={() => { window.location.href = LOGIN_URL }}
               whileHover={{ scale: 1.03, transition: { type: 'spring', stiffness: 400, damping: 25 } }}
               whileTap={{ scale: 0.97 }}
-              className="ml-2 px-4 py-2 border border-stone-200 text-stone-600 text-sm font-semibold rounded-xl hover:bg-stone-50 transition-colors"
+              className="ml-2 px-4 py-2 border border-stone-200 text-stone-600 text-xs uppercase tracking-[0.08em] font-semibold rounded-md hover:bg-stone-50 transition-colors"
             >
               Log in
             </motion.button>
@@ -75,7 +75,7 @@ export default function Nav() {
               onClick={() => trackSignupClick('menu')}
               whileHover={{ scale: 1.03, transition: { type: 'spring', stiffness: 400, damping: 25 } }}
               whileTap={{ scale: 0.97 }}
-              className="ml-1 px-4 py-2 bg-jade text-white text-sm font-semibold rounded-xl hover:bg-jade-700 transition-colors"
+              className="ml-1 px-4 py-2 bg-jade-700 text-white text-xs uppercase tracking-[0.08em] font-semibold rounded-md hover:bg-stone-800 transition-colors"
             >
               Get started
             </motion.a>
@@ -121,23 +121,23 @@ export default function Nav() {
                 className="flex flex-col gap-1"
               >
                 <motion.div variants={menuItemVariants} className="flex flex-col gap-2">
-                  <Link
+                  <PageLink
                     to="/churches"
                     onClick={() => setMenuOpen(false)}
                     className="w-full py-3 text-stone-700 font-semibold rounded-xl text-sm hover:bg-stone-50 transition-colors text-center"
                   >
                     For churches
-                  </Link>
+                  </PageLink>
                   <button
                     onClick={() => { window.location.href = LOGIN_URL }}
-                    className="w-full py-3 border border-stone-200 text-stone-700 font-semibold rounded-xl text-sm hover:bg-stone-50 transition-colors"
+                    className="w-full py-3 border border-stone-200 text-stone-700 font-semibold rounded-md text-sm uppercase tracking-[0.08em] hover:bg-stone-50 transition-colors"
                   >
                     Log in
                   </button>
                   <a
                     href={SIGNUP_URL}
               onClick={() => trackSignupClick('menu')}
-                    className="w-full py-3 bg-jade text-white font-semibold rounded-xl text-sm hover:bg-jade-700 transition-colors text-center"
+                    className="w-full py-3 bg-jade-700 text-white font-semibold rounded-md text-sm uppercase tracking-[0.08em] hover:bg-stone-800 transition-colors text-center"
                   >
                     Get started
                   </a>

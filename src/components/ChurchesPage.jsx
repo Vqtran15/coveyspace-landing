@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async'
+import { motion, useReducedMotion } from 'framer-motion'
 import {
   ForkKnife, HandsPraying, ChatCircleDots, BookOpenText, Megaphone, ArrowsClockwise,
   ChartBar, LinkSimple, EnvelopeSimple, ArrowRight, ShieldCheck,
@@ -31,7 +32,7 @@ const FOR_CHURCH = [
 ]
 
 const PILOT_STEPS = [
-  { title: 'A 15-minute call', desc: 'Tell me how your groups run today. I’ll show you a group in Coveyspace on my phone.' },
+  { title: 'Send a quick email', desc: 'Tell me how your groups run today and what you’d like help with. I’ll reply personally.' },
   { title: 'Start with a few groups', desc: 'Pick 3 to 5 groups, like ones just forming. I set up your church and help their leaders get going.' },
   { title: 'Look back together', desc: 'After 6 to 8 weeks, we look honestly at what worked and what didn’t, and you decide what’s next.' },
 ]
@@ -55,14 +56,14 @@ function Card({ Icon, title, desc }) {
   )
 }
 
-function ContactButton({ where, className = '' }) {
+function EmailLink({ where, children = 'Questions? Email me' }) {
   return (
     <a
       href={CONTACT_URL}
       onClick={() => trackEvent('church_contact_click', { where })}
-      className={`inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-jade-700 text-white font-semibold rounded-2xl hover:bg-stone-800 transition-colors shadow-md ${className}`}
+      className="inline-flex items-center gap-1.5 min-h-11 font-semibold text-stone-700 hover:text-stone-900 hover:underline underline-offset-4"
     >
-      <EnvelopeSimple size={18} weight="bold" aria-hidden="true" /> Set up a 15-minute call
+      <EnvelopeSimple size={18} weight="bold" aria-hidden="true" /> {children}
     </a>
   )
 }
@@ -72,6 +73,14 @@ export default function ChurchesPage() {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: QUESTIONS.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  }
+
+  // The hero rises in piece by piece when the page opens (not for people who asked for less motion)
+  const still = useReducedMotion()
+  const rise = i => still ? {} : {
+    initial: { opacity: 0, y: 24 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.6, delay: 0.1 + i * 0.1, ease: [0.22, 1, 0.36, 1] },
   }
 
   return (
@@ -98,31 +107,31 @@ export default function ChurchesPage() {
         {/* Hero */}
         <section className="bg-gradient-to-b from-jade-50 to-white px-6 pt-16 pb-14 lg:pt-24 lg:pb-20">
           <div className="max-w-3xl mx-auto text-center">
-            <p className="text-sm font-semibold uppercase tracking-wider text-jade-700 mb-3">For pastors and small group staff</p>
-            <h1 className="font-extrabold text-4xl sm:text-5xl lg:text-6xl text-stone-900 leading-tight mb-5">
+            <motion.p {...rise(0)} className="text-sm font-semibold uppercase tracking-wider text-jade-700 mb-3">For pastors and small group staff</motion.p>
+            <motion.h1 {...rise(1)} className="font-display font-normal text-4xl sm:text-5xl lg:text-6xl text-stone-900 leading-tight mb-5">
               Help every group care for each other between Sundays.
-            </h1>
-            <p className="text-lg text-stone-600 leading-relaxed max-w-2xl mx-auto mb-8">
+            </motion.h1>
+            <motion.p {...rise(2)} className="text-lg text-stone-600 leading-relaxed max-w-2xl mx-auto mb-8">
               Planning Center gets people into a group. Coveyspace is where the group lives during the week: meals, prayer, chat and this week’s questions, in one place. Your church links every group and can reach all of them at once.
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-              <ContactButton where="hero" />
+            </motion.p>
+            <motion.div {...rise(3)} className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
               <a
                 href={SIGNUP_URL}
                 onClick={() => trackSignupClick('churches')}
-                className="inline-flex items-center gap-1.5 min-h-11 font-semibold text-stone-700 hover:text-stone-900 hover:underline underline-offset-4"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-jade-700 text-white font-semibold uppercase tracking-[0.08em] text-sm rounded-md hover:bg-stone-800 transition-colors shadow-md"
               >
-                Or try it with your own group <ArrowRight size={16} weight="bold" aria-hidden="true" />
+                Try it with your own group <ArrowRight size={18} weight="bold" aria-hidden="true" />
               </a>
-            </div>
-            <p className="text-sm text-stone-600 mt-6">Free for groups and churches · Works with Planning Center</p>
+              <EmailLink where="hero" />
+            </motion.div>
+            <motion.p {...rise(4)} className="text-sm text-stone-600 mt-6">Free for groups and churches · Works with Planning Center</motion.p>
           </div>
         </section>
 
         {/* What groups get */}
         <section aria-labelledby="for-groups" className="px-6 py-14 lg:py-20">
           <div className="max-w-5xl mx-auto">
-            <h2 id="for-groups" className="font-extrabold text-3xl sm:text-4xl text-stone-800 mb-3 text-center">What your groups get</h2>
+            <h2 id="for-groups" className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-3 text-center">What your groups get</h2>
             <p className="text-stone-600 text-center max-w-2xl mx-auto mb-10">The things group leaders juggle in group texts and spreadsheets today, in one app every member can use.</p>
             <div className="grid sm:grid-cols-2 gap-5">
               {FOR_GROUPS.map(c => <Card key={c.title} {...c} />)}
@@ -133,7 +142,7 @@ export default function ChurchesPage() {
         {/* What the church gets */}
         <section aria-labelledby="for-church" className="px-6 py-14 lg:py-20 bg-stone-50">
           <div className="max-w-5xl mx-auto">
-            <h2 id="for-church" className="font-extrabold text-3xl sm:text-4xl text-stone-800 mb-3 text-center">What your church gets</h2>
+            <h2 id="for-church" className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-3 text-center">What your church gets</h2>
             <p className="text-stone-600 text-center max-w-2xl mx-auto mb-10">One view of all your groups, and a way to reach them, without replacing the tools you already use.</p>
             <div className="grid sm:grid-cols-2 gap-5">
               {FOR_CHURCH.map(c => <Card key={c.title} {...c} />)}
@@ -144,19 +153,19 @@ export default function ChurchesPage() {
         {/* Pilot */}
         <section aria-labelledby="pilot" className="px-6 py-14 lg:py-20">
           <div className="max-w-4xl mx-auto">
-            <h2 id="pilot" className="font-extrabold text-3xl sm:text-4xl text-stone-800 mb-3 text-center">Start small</h2>
+            <h2 id="pilot" className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-3 text-center">Start small</h2>
             <p className="text-stone-600 text-center max-w-2xl mx-auto mb-10">You don’t need to roll it out to every group. Try it with a few and see.</p>
             <ol className="grid md:grid-cols-3 gap-5">
               {PILOT_STEPS.map((s, i) => (
                 <li key={s.title} className="bg-white rounded-2xl border border-stone-100 shadow-sm p-6">
-                  <span className="w-9 h-9 rounded-full bg-jade-700 text-white font-bold flex items-center justify-center mb-4" aria-hidden="true">{i + 1}</span>
+                  <span className="w-9 h-9 rounded-full bg-jade-700 text-white font-display text-lg flex items-center justify-center mb-4" aria-hidden="true">{i + 1}</span>
                   <h3 className="font-bold text-lg text-stone-800 mb-1.5">{s.title}</h3>
                   <p className="text-stone-600 leading-relaxed">{s.desc}</p>
                 </li>
               ))}
             </ol>
             <div className="text-center mt-10">
-              <ContactButton where="pilot" />
+              <EmailLink where="pilot">Email hello@coveyspace.com to start</EmailLink>
             </div>
           </div>
         </section>
@@ -164,7 +173,7 @@ export default function ChurchesPage() {
         {/* Founder note */}
         <section aria-labelledby="founder" className="px-6 pb-14 lg:pb-20">
           <div className="max-w-3xl mx-auto bg-jade-50 rounded-2xl p-7 sm:p-9">
-            <h2 id="founder" className="font-bold text-xl text-stone-800 mb-3">Built inside a small group</h2>
+            <h2 id="founder" className="font-display font-normal text-xl text-stone-800 mb-3">Built inside a small group</h2>
             <p className="text-stone-700 leading-relaxed">
               I’m Vuong, and I built Coveyspace for my own community group at Bridgetown Church in Portland, where my wife and I coordinate meals. Bridgetown now suggests it to its community groups. I’d love to help your groups spend less time coordinating and more time with each other.
             </p>
@@ -174,7 +183,7 @@ export default function ChurchesPage() {
         {/* Questions */}
         <section aria-labelledby="church-questions" className="px-6 pb-16 lg:pb-24">
           <div className="max-w-3xl mx-auto">
-            <h2 id="church-questions" className="font-extrabold text-3xl text-stone-800 mb-6 flex items-center gap-3">
+            <h2 id="church-questions" className="font-display font-normal text-3xl text-stone-800 mb-6 flex items-center gap-3">
               <ShieldCheck size={28} weight="duotone" className="text-jade-700" aria-hidden="true" /> Questions churches ask
             </h2>
             <dl className="divide-y divide-stone-100 border-y border-stone-100">

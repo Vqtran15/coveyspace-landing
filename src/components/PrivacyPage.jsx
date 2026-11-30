@@ -5,7 +5,7 @@ import Footer from './Footer.jsx'
 function Section({ title, children }) {
   return (
     <div className="mb-10">
-      <h2 className="text-lg font-bold text-stone-800 mb-3">{title}</h2>
+      <h2 className="text-lg font-display font-normal text-stone-800 mb-3">{title}</h2>
       <div className="text-stone-600 text-sm leading-relaxed space-y-3">{children}</div>
     </div>
   )
@@ -34,7 +34,7 @@ export default function PrivacyPage() {
 
       <section className="px-6 py-16 bg-gradient-to-b from-jade-50 to-white">
         <div className="max-w-2xl mx-auto text-center">
-          <h1 className="font-extrabold text-4xl sm:text-5xl text-stone-900 mb-3">
+          <h1 className="font-display font-normal text-4xl sm:text-5xl text-stone-900 mb-3">
             Privacy Policy
           </h1>
           <p className="text-stone-500 text-sm">Last Updated: July 13, 2026</p>

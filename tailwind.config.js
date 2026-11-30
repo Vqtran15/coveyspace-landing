@@ -6,7 +6,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        'sans': ['Nunito', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        // Madison Avenue: a high-contrast serif for headings over a Futura-style sans, like 1960s magazine ads
+        'sans': ['Jost', 'Futura', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        'display': ['"DM Serif Display"', 'Georgia', 'ui-serif', 'serif'],
       },
       colors: {
         coral: {

@@ -15,9 +15,9 @@ export default function NotFoundPage() {
       <main className="flex-1 flex items-center justify-center px-6 py-24">
         <div className="text-center max-w-md">
           <p className="text-sm font-semibold text-jade-700 mb-2">404</p>
-          <h1 className="font-extrabold text-3xl sm:text-4xl text-stone-800 mb-3">This page doesn’t exist.</h1>
+          <h1 className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-3">This page doesn’t exist.</h1>
           <p className="text-stone-600 mb-8">The link may be old or mistyped. Everything about Coveyspace is on the home page.</p>
-          <Link to="/" className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-jade-700 text-white font-semibold hover:bg-stone-800 transition-colors">
+          <Link to="/" className="inline-flex items-center justify-center px-6 py-3 uppercase tracking-[0.08em] text-sm rounded-md bg-jade-700 text-white font-semibold hover:bg-stone-800 transition-colors">
             Go to the home page
           </Link>
         </div>
