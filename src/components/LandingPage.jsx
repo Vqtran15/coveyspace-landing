@@ -3,9 +3,9 @@ import { Helmet } from 'react-helmet-async'
 import {
   ForkKnife, CalendarCheck, CalendarStar, ChatCircleDots, HandsPraying,
   Cake, BookBookmark, HandCoins, ArrowRight, EnvelopeSimple, Plus, Megaphone, UsersThree,
-  ShieldCheck, DeviceMobile, Browser, ArrowsOut, Lightning,
+  ShieldCheck, DeviceMobile, Browser, ArrowsOut, Lightning, BookOpenText, Books, ArrowsClockwise,
 } from '@phosphor-icons/react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
@@ -42,7 +42,7 @@ const FEATURES = [
   {
     Icon: ChatCircleDots,
     title: 'Group Chat',
-    description: 'A main group chat for everyone, plus direct messages and smaller group threads. No more juggling group texts, GroupMe, or WhatsApp.',
+    description: 'A main group chat for everyone, plus direct messages and smaller threads. Share photos and videos, and run a quick poll. No more juggling group texts, GroupMe, or WhatsApp.',
     color: 'bg-sage/20 text-sage-700',
   },
   {
@@ -64,6 +64,18 @@ const FEATURES = [
     color: 'bg-sunrise/10 text-sunrise',
   },
   {
+    Icon: BookOpenText,
+    title: 'Bible',
+    description: 'Read the Bible right in the app. Pick up where you left off, search any passage, and save the ones your group is studying for quick access.',
+    color: 'bg-ember/10 text-ember',
+  },
+  {
+    Icon: Books,
+    title: 'Library',
+    description: 'A shared shelf for the files and notes your group keeps coming back to, like a study PDF or a list of host addresses. Share any of them to chat in a tap.',
+    color: 'bg-ember/10 text-ember',
+  },
+  {
     Icon: HandCoins,
     title: 'Monthly Giving',
     description: "Link your church's giving or tithing page so members can donate in one tap, right from the home screen.",
@@ -71,9 +83,15 @@ const FEATURES = [
   },
   {
     Icon: Megaphone,
-    title: 'Church Broadcasts',
-    description: "Church admins can send rich-text announcements to all groups at once, or just to group leaders. Members see an unread dot so nothing gets missed.",
+    title: 'Church Announcements',
+    description: "Churches link their groups with one code, then send announcements to every member at once, or just to group leaders. Members see an unread dot so nothing gets missed.",
     color: 'bg-ember/10 text-ember',
+  },
+  {
+    Icon: ArrowsClockwise,
+    title: 'Works with Planning Center',
+    description: 'Churches can connect Planning Center to invite people straight from their People list, or bring in a whole Planning Center group in one step.',
+    color: 'bg-lagoon/10 text-lagoon-600',
   },
   {
     Icon: UsersThree,
@@ -89,7 +107,7 @@ const FEATURE_TOUR = [
     Icon: ForkKnife,
     title: 'Meal Signups',
     color: 'bg-jade/10 text-jade',
-    screenshot: '/screenshots/meal-signup.PNG',
+    screenshot: '/screenshots/meal-signup.jpg',
     alt: 'Meal signup screen',
     shortDesc: 'Members sign up for an ingredient each week. The app auto-advances to the next meal and cycles back to older ones when the list runs out.',
     description: "Load up your weekly meal rotation once, and the app handles the rest. Members sign in and claim an ingredient. Pasta week? Someone brings noodles, someone else brings sauce, another brings dessert. The night after your group meets, it automatically advances to the next meal. When the list runs out, it cycles back to meals you haven't had in a while. Tap the menu to edit ingredients, reorder your meal list, or pause signups for weeks you're skipping.",
@@ -98,7 +116,7 @@ const FEATURE_TOUR = [
     Icon: CalendarCheck,
     title: 'Service Schedules',
     color: 'bg-lagoon/10 text-lagoon-600',
-    screenshot: '/screenshots/service-signup.PNG',
+    screenshot: '/screenshots/service-signup.jpg',
     alt: 'Service signup screen',
     shortDesc: 'Monthly service sign-ups that rotate automatically. Or turn off automation and add events manually as you go.',
     description: "Service sign-ups work just like meals, but on a monthly cadence. Members browse the list and claim what they'd like to help with. If your group doesn't follow a monthly rhythm, just disable the automation and add service events manually as you go.",
@@ -107,7 +125,7 @@ const FEATURE_TOUR = [
     Icon: ChatCircleDots,
     title: 'Group Chat',
     color: 'bg-sage/20 text-sage-700',
-    screenshot: '/screenshots/group-chat.PNG',
+    screenshot: '/screenshots/group-chat.jpg',
     alt: 'Group chat screen',
     shortDesc: 'A main group chat for everyone, plus DMs and smaller group threads. React, reply, and edit messages. Enable push notifications in Settings.',
     description: "A Main Group Chat is set up by default with every member included. You can also direct message any member or start a smaller group chat for specific people. Double-tap someone's message to react, copy, or reply. Double-tap your own to edit it. Turn on push notifications in Settings so you never miss a message.",
@@ -116,7 +134,7 @@ const FEATURE_TOUR = [
     Icon: HandsPraying,
     title: 'Prayer Requests',
     color: 'bg-sunrise/10 text-sunrise',
-    screenshot: '/screenshots/prayer-request.PNG',
+    screenshot: '/screenshots/prayer-request.jpg',
     alt: 'Prayer requests screen',
     shortDesc: 'Every member has a prayer profile. Log requests under their name and look back months later to see what God has done.',
     description: "Every member has a profile in the Prayer Requests tab. No need to type out names each time. Just find the person and write their request. Requests are saved to their profile so you can look back months later and see what God has done. There's something powerful about revisiting old prayers and seeing them answered.",
@@ -125,7 +143,7 @@ const FEATURE_TOUR = [
     Icon: Cake,
     title: 'Birthday Reminders',
     color: 'bg-coral/10 text-coral',
-    screenshot: '/screenshots/home-screen.PNG',
+    screenshot: '/screenshots/home-screen.jpg',
     alt: 'Home screen with birthday banner',
     shortDesc: 'Upcoming birthdays show on the home screen with animations and a banner notification within 14 days. No one gets forgotten.',
     description: "The home screen shows your group's upcoming birthdays so no one gets forgotten. Birthdays within 30 days show a special animation, and a banner notification appears at the top for anyone turning a year older within 14 days. Let's make sure every member feels seen and celebrated.",
@@ -134,7 +152,7 @@ const FEATURE_TOUR = [
     Icon: BookBookmark,
     title: 'Discussion Guide',
     color: 'bg-sunrise/10 text-sunrise',
-    screenshot: '/screenshots/guide.PNG',
+    screenshot: '/screenshots/guide.jpg',
     alt: 'Discussion guide screen',
     shortDesc: "Link your church's weekly guide so every member can open it in one tap from the home screen.",
     description: "A discussion guide section lives right on the home screen. If your church provides a weekly guide or your group creates its own, your admin can link it so every member can open it in one tap.",
@@ -143,7 +161,7 @@ const FEATURE_TOUR = [
     Icon: HandCoins,
     title: 'Monthly Giving',
     color: 'bg-lagoon/10 text-lagoon-700',
-    screenshot: '/screenshots/monthly-giving.PNG',
+    screenshot: '/screenshots/monthly-giving.jpg',
     alt: 'Monthly giving card on home screen',
     shortDesc: "Link your church's giving page so members can donate in one tap from the home screen.",
     description: "Add a giving link so every member can support your church in one tap. Admins can paste any giving or tithing page URL and it shows up as a card on the home screen. No more hunting for links in a group chat.",
@@ -152,7 +170,7 @@ const FEATURE_TOUR = [
     Icon: ShieldCheck,
     title: 'Admin Controls',
     color: 'bg-lagoon/10 text-lagoon-600',
-    screenshot: '/screenshots/admin.PNG',
+    screenshot: '/screenshots/admin.jpg',
     alt: 'Admin settings screen',
     shortDesc: 'Manage members, invite codes, and feature toggles. All from one dedicated admin panel.',
     description: "Your group's invite code lives in Admin Settings. That's how new members join securely. Remove users, promote members to admin, and toggle features on or off from one panel.",
@@ -161,7 +179,7 @@ const FEATURE_TOUR = [
     Icon: DeviceMobile,
     title: 'Works like a native app',
     color: 'bg-stone-100 text-stone-600',
-    screenshot: '/screenshots/add-to-home-2.PNG',
+    screenshot: '/screenshots/add-to-home-2.jpg',
     alt: 'Add to home screen prompt',
     shortDesc: 'Add Coveyspace to your home screen and it behaves just like a downloaded app, with no App Store required.',
     description: "No app store required. Coveyspace works in any browser, and when you add it to your home screen it looks and feels just like a native app, complete with push notifications. It works great on desktop too. A dedicated iOS and Android app is on the roadmap.",
@@ -180,7 +198,7 @@ const DIFF_CARDS = [
   {
     label: 'Small group focus',
     title: 'Built for your small group, not another church management tool',
-    desc: 'Coveyspace is sized and priced for the group itself. Any group leader can get started for free in minutes, without church admin approval or a software subscription.',
+    desc: 'Coveyspace is built for the group itself, and it’s free for groups. Any group leader can get started in minutes, without church admin approval or a software subscription.',
   },
   {
     label: 'Two-way community',
@@ -218,13 +236,15 @@ const ANDROID_STEPS = [
 
 // ── FAQ ───────────────────────────────────────────────
 const FAQS = [
+  { q: 'Is Coveyspace free?', a: 'Yes. Coveyspace is free for small groups and the churches they belong to. There’s no subscription, and you don’t need a credit card to sign up.' },
   { q: 'Do I need to download an app?', a: 'No app store required. Coveyspace runs in your browser and can be added to your home screen in seconds for a full native app experience on iPhone, iPad, and Android.' },
   { q: "Is my group's data private?",   a: 'Yes. Your messages, prayer requests, birthdays, and all other content are visible only to members of your group. We never sell your data or share it with advertisers.' },
   { q: 'How many people can be in a group?', a: 'There is no hard limit. Coveyspace works well for small groups of 5–6 people and scales comfortably to larger groups of 30 or more.' },
   { q: "Can we turn off features we don't use?", a: "Yes. Admins can toggle any feature on or off from the Admin Settings panel. Don't need prayer requests or service schedules? Turn them off and keep your group's space simple." },
   { q: 'What devices does it work on?', a: 'Coveyspace works on any device with a modern browser: iPhone, Android, iPad, Mac, and PC. Install it to your home screen for the best mobile experience.' },
   { q: 'Can a church manage multiple small groups in Coveyspace?', a: "Yes. Church admins can link multiple community groups under one church account and send rich-text broadcasts, either to all members across every group or to group leaders only. Each group still keeps its own private chat, meals, and prayer space. Members can also belong to more than one group (a men's group and a couples group, for example) and switch their active group in Settings at any time." },
-  { q: 'How is Coveyspace different from Church Center or Planning Center?', a: "Church Center is a church management platform built for entire congregations, designed for staff managing child check-ins, volunteer scheduling, and giving for hundreds of people, starting at $14/month. Coveyspace is built for the small group itself: 8–20 people who meet regularly, share meals, and pray together. Any group leader can start for free in minutes. Church staff can also link their groups under one account for coordinated broadcasts, without the overhead of a full church management system." },
+  { q: 'How is Coveyspace different from Planning Center or Church Center?', a: "Planning Center is church management software for a whole congregation: people, giving, check-ins and volunteer scheduling, with Church Center as its app for members. It's great at getting people into a group. Coveyspace is built for what the group does together after that: 8–20 people who meet regularly, share meals, and pray for one another. The two work side by side, and any group leader can start for free in minutes." },
+  { q: 'Does Coveyspace work with Planning Center?', a: "Yes. A church admin can connect Planning Center from Church Settings, then search their People list and send someone an invite to a group, or import a whole Planning Center group in one step. If you'd like, new Coveyspace members can also be added to a Planning Center group automatically." },
   { q: 'How is this different from Flocknote or a group text?', a: "Flocknote is an outbound communication tool, great for email and text blasts to people who may not open an app. A group text works for quick messages. Coveyspace is a two-way community space where members post prayer requests, claim meal spots, sign up to serve, track birthdays, and message one another. It replaces the group text, the Google Sheet signup, and the prayer request chain, organized specifically for how a small group functions week to week." },
 ]
 
@@ -273,6 +293,17 @@ export default function LandingPage() {
   const [openFaq,     setOpenFaq]     = useState(null)
   const [activeSlide, setActiveSlide] = useState(0)
   const touchStartX = useRef(null)
+  const reduceMotion = useReducedMotion()
+  // The hero video only shows on wide screens, so only load it there, and not for people who asked
+  // for less motion. Everyone else sees its first frame as a still image.
+  const [heroVideo, setHeroVideo] = useState(false)
+  useEffect(() => {
+    const wide = window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)')
+    const update = () => setHeroVideo(wide.matches)
+    update()
+    wide.addEventListener('change', update)
+    return () => wide.removeEventListener('change', update)
+  }, [])
 
   // Refs for GSAP targets
   const heroPhoneRef     = useRef(null)
@@ -643,15 +674,16 @@ export default function LandingPage() {
               transition={{ duration: 0.55, delay: 0.28, ease: EASE_SPRING }}
               className="text-stone-500 text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8"
             >
-              Coveyspace brings automated meal signups, service schedules, group chat, prayer requests, and discussion guides all into one single platform. It's built for church small groups, house churches, and Bible study groups. Church admins can link multiple groups under one account and broadcast announcements across all of them at once.
+              Meal sign-ups, prayer requests, group chat and more, made for church small groups, house churches and Bible study groups. Free for groups, and ready in minutes.
             </motion.p>
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.42, ease: EASE_SPRING }}
-              className="flex flex-col items-center lg:items-start gap-2"
+              className="flex flex-col items-center lg:items-start gap-5"
             >
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3">
               <motion.button
                 onClick={() => goToSignup('top')}
                 disabled={leaving}
@@ -663,6 +695,13 @@ export default function LandingPage() {
               >
                 Sign up for free <ArrowRight size={18} weight="bold" />
               </motion.button>
+              <a href="#features" className="inline-flex items-center min-h-11 text-base font-semibold text-stone-700 hover:text-stone-900 underline-offset-4 hover:underline">
+                See what’s inside
+              </a>
+              </div>
+              <p className="text-sm text-stone-600 max-w-md">
+                Made by a small group meal coordinator in Portland, and suggested to the community groups at Bridgetown Church.
+              </p>
             </motion.div>
           </div>
 
@@ -670,21 +709,25 @@ export default function LandingPage() {
           <div className="hidden lg:flex flex-1 items-center justify-center">
             <div ref={heroPhoneRef} style={{ transformPerspective: 1200, willChange: 'transform' }}>
               <motion.div
-                animate={{ y: [0, -12, 0] }}
+                animate={reduceMotion ? undefined : { y: [0, -12, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
               >
                 <div className="w-64 p-2.5 bg-stone-800 rounded-[2rem] shadow-2xl">
                   <div className="rounded-[1.5rem] overflow-hidden">
-                    <video
-                      src="/videos/home-screen.mov"
-                      poster="/screenshots/home-screen.PNG"
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      aria-hidden="true"
-                      className="w-full h-auto block"
-                    />
+                    {heroVideo ? (
+                      <video
+                        src="/videos/home-screen.mp4"
+                        poster="/screenshots/home-screen.jpg"
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        aria-hidden="true"
+                        className="w-full h-auto block"
+                      />
+                    ) : (
+                      <img src="/screenshots/home-screen.jpg" alt="" width="600" height="1304" loading="lazy" className="w-full h-auto block" />
+                    )}
                   </div>
                 </div>
               </motion.div>
@@ -1032,7 +1075,7 @@ export default function LandingPage() {
               >
                 <div className="w-52 lg:w-56 p-2 bg-stone-800 rounded-[1.75rem] shadow-2xl">
                   <div className="rounded-[1.25rem] overflow-hidden">
-                    <img src="/screenshots/add-to-home-2.PNG" alt="Add to Home Screen prompt in Safari" loading="lazy" className="w-full h-auto block" />
+                    <img src="/screenshots/add-to-home-2.jpg" alt="Add to Home Screen prompt in Safari" loading="lazy" className="w-full h-auto block" />
                   </div>
                 </div>
               </motion.div>

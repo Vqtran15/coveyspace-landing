@@ -59,6 +59,9 @@ export default function Nav() {
 
           {/* Desktop links */}
           <div className="hidden sm:flex items-center gap-1">
+            <Link to="/churches" className="px-3 py-2 text-sm font-semibold text-stone-600 hover:text-stone-900 transition-colors">
+              For churches
+            </Link>
             <motion.button
               onClick={() => { window.location.href = LOGIN_URL }}
               whileHover={{ scale: 1.03, transition: { type: 'spring', stiffness: 400, damping: 25 } }}
@@ -118,6 +121,13 @@ export default function Nav() {
                 className="flex flex-col gap-1"
               >
                 <motion.div variants={menuItemVariants} className="flex flex-col gap-2">
+                  <Link
+                    to="/churches"
+                    onClick={() => setMenuOpen(false)}
+                    className="w-full py-3 text-stone-700 font-semibold rounded-xl text-sm hover:bg-stone-50 transition-colors text-center"
+                  >
+                    For churches
+                  </Link>
                   <button
                     onClick={() => { window.location.href = LOGIN_URL }}
                     className="w-full py-3 border border-stone-200 text-stone-700 font-semibold rounded-xl text-sm hover:bg-stone-50 transition-colors"
