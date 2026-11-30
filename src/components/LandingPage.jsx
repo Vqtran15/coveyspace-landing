@@ -10,6 +10,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
 import Nav from './Nav.jsx'
+import { trackSignupClick } from '../lib/analytics'
 import Footer from './Footer.jsx'
 import FadeUp from './FadeUp.jsx'
 
@@ -565,8 +566,9 @@ export default function LandingPage() {
     touchStartX.current = null
   }
 
-  function goToSignup() {
+  function goToSignup(button) {
     if (leaving) return
+    trackSignupClick(button)
     setLeaving(true)
     setTimeout(() => { window.location.href = SIGNUP_URL }, 350)
   }
@@ -651,7 +653,7 @@ export default function LandingPage() {
               className="flex flex-col items-center lg:items-start gap-2"
             >
               <motion.button
-                onClick={goToSignup}
+                onClick={() => goToSignup('top')}
                 disabled={leaving}
                 whileHover={{ scale: 1.03, transition: { type: 'spring', stiffness: 400, damping: 25 } }}
                 whileTap={{ scale: 0.97 }}
@@ -1099,7 +1101,7 @@ export default function LandingPage() {
             Bring your whole group together.
           </SplitHeading>
           <motion.button
-            onClick={goToSignup}
+            onClick={() => goToSignup('bottom')}
             disabled={leaving}
             whileHover={{ scale: 1.03, transition: { type: 'spring', stiffness: 400, damping: 25 } }}
             whileTap={{ scale: 0.97 }}

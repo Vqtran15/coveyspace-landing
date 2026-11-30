@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { List, X } from '@phosphor-icons/react'
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
+import { trackSignupClick } from '../lib/analytics'
 
 const LOGIN_URL  = 'https://app.coveyspace.com/login'
 const SIGNUP_URL = 'https://app.coveyspace.com/login?tab=signup'
@@ -68,6 +69,7 @@ export default function Nav() {
             </motion.button>
             <motion.a
               href={SIGNUP_URL}
+              onClick={() => trackSignupClick('menu')}
               whileHover={{ scale: 1.03, transition: { type: 'spring', stiffness: 400, damping: 25 } }}
               whileTap={{ scale: 0.97 }}
               className="ml-1 px-4 py-2 bg-jade text-white text-sm font-semibold rounded-xl hover:bg-jade-700 transition-colors"
@@ -124,6 +126,7 @@ export default function Nav() {
                   </button>
                   <a
                     href={SIGNUP_URL}
+              onClick={() => trackSignupClick('menu')}
                     className="w-full py-3 bg-jade text-white font-semibold rounded-xl text-sm hover:bg-jade-700 transition-colors text-center"
                   >
                     Get started
