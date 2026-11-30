@@ -7,11 +7,11 @@ import {
 import Nav from './Nav.jsx'
 import Footer from './Footer.jsx'
 import { trackEvent, trackSignupClick } from '../lib/analytics'
+import { START_URL } from '../lib/links'
 
 // For pastors and staff who run small groups: what Coveyspace does for their groups and their church,
 // how it sits beside Planning Center, and how to start with a few groups.
 
-const SIGNUP_URL = 'https://app.coveyspace.com/login?tab=signup'
 const CONTACT_URL = 'mailto:hello@coveyspace.com?subject=' + encodeURIComponent('Coveyspace for our church')
 const PAGE_URL = 'https://www.coveyspace.com/churches'
 const TITLE = 'Coveyspace for Churches — Small Group App That Works with Planning Center'
@@ -29,6 +29,14 @@ const FOR_CHURCH = [
   { Icon: Megaphone,        title: 'Announcements that reach every group', desc: 'Message every member of every group at once, or reach just the leaders in their own channel.' },
   { Icon: ArrowsClockwise,  title: 'Works with Planning Center', desc: 'Connect Planning Center to invite people from your People list or import a whole group in one step. New members can be added back to a Planning Center group automatically if you turn that on.' },
   { Icon: ChartBar,         title: 'See which groups are thriving', desc: 'See how many groups and members you have and which groups have gone quiet, so you know who to check in on.' },
+]
+
+// Screens from a demo church ("Hillside Church"), captured by coveyspace-app
+// e2e/fake-backend/tests/marketing-church-screenshots.mjs
+const CHURCH_SCREENS = [
+  { src: '/screenshots/church-settings.jpg', title: 'Your code and announcements', desc: 'Share one code with group leaders, then write to every group from one place.', alt: 'Church Settings for Hillside Church: the church code HILL24 and an announcement about Serve Day sent to all members' },
+  { src: '/screenshots/church-announcement.jpg', title: 'What members see', desc: 'Announcements show up in every member’s Resources tab, marked as new.', alt: 'A member’s Resources tab with a new Church Bulletin from Hillside Church about Serve Day' },
+  { src: '/screenshots/church-overview.jpg', title: 'Every group at a glance', desc: 'Group sizes, and which groups are active or have gone quiet.', alt: 'Church Analytics for Hillside Church: 6 groups and 65 members, with each group marked Active or Quiet' },
 ]
 
 const PILOT_STEPS = [
@@ -116,7 +124,7 @@ export default function ChurchesPage() {
             </motion.p>
             <motion.div {...rise(3)} className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
               <a
-                href={SIGNUP_URL}
+                href={START_URL}
                 onClick={() => trackSignupClick('churches')}
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-jade-700 text-white font-semibold uppercase tracking-[0.08em] text-sm rounded-md hover:bg-stone-800 transition-colors shadow-md"
               >
@@ -147,6 +155,18 @@ export default function ChurchesPage() {
             <div className="grid sm:grid-cols-2 gap-5">
               {FOR_CHURCH.map(c => <Card key={c.title} {...c} />)}
             </div>
+
+            <ul className="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-6 max-w-sm sm:max-w-none mx-auto">
+              {CHURCH_SCREENS.map(s => (
+                <li key={s.src} className="flex flex-col items-center text-center">
+                  <div className="w-52 p-2 bg-stone-800 rounded-[1.75rem] shadow-xl">
+                    <img src={s.src} alt={s.alt} width="600" height="1298" loading="lazy" className="block w-full rounded-[1.25rem]" />
+                  </div>
+                  <p className="mt-4 font-semibold text-stone-800">{s.title}</p>
+                  <p className="text-sm text-stone-600 max-w-[16rem]">{s.desc}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

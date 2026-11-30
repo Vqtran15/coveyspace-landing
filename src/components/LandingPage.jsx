@@ -1,24 +1,21 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useRef } from 'react'
 import { Helmet } from 'react-helmet-async'
 import {
   ForkKnife, CalendarCheck, CalendarStar, ChatCircleDots, HandsPraying,
-  Cake, BookBookmark, HandCoins, ArrowRight, EnvelopeSimple, Plus, Megaphone, UsersThree,
-  ShieldCheck, DeviceMobile, Browser, ArrowsOut, Lightning, BookOpenText, Books, ArrowsClockwise,
+  Cake, BookBookmark, HandCoins, ArrowRight, Plus, Megaphone, UsersThree,
+  ShieldCheck, DeviceMobile, BookOpenText, Books, ArrowsClockwise,
 } from '@phosphor-icons/react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { SplitText } from 'gsap/SplitText'
 import PageLink from './PageLink.jsx'
 import Nav from './Nav.jsx'
-import { trackSignupClick } from '../lib/analytics'
 import Footer from './Footer.jsx'
-import FadeUp from './FadeUp.jsx'
+import { trackSignupClick } from '../lib/analytics'
+import { START_URL, JOIN_URL } from '../lib/links'
 
-gsap.registerPlugin(ScrollTrigger, SplitText)
+// The home page. Motion is kept to one moment, the hero; everything below it is simply there.
 
-const SIGNUP_URL = 'https://app.coveyspace.com/login?tab=signup'
 const EASE_SPRING = [0.25, 0.46, 0.45, 0.94]
+const BTN = 'inline-flex items-center justify-center gap-2 min-h-11 px-6 py-3 rounded-md text-sm font-semibold uppercase tracking-[0.08em] transition-colors'
 
 // ── Also included (after the tour; the tour covers the main features with screenshots) ──
 const EXTRAS = [
@@ -127,26 +124,10 @@ const DIFF_CARDS = [
   },
 ]
 
-// ── Install ───────────────────────────────────────────
-const BENEFITS = [
-  { Icon: ArrowsOut,    title: 'Full-screen experience', desc: 'No browser bar in the way. The app fills your whole screen like any other app.' },
-  { Icon: DeviceMobile, title: 'Home screen shortcut',   desc: 'Tap the Coveyspace icon on your home screen and go straight in without typing an address.' },
-  { Icon: Lightning,    title: 'Faster loads',           desc: 'Installed web apps cache resources locally so the app opens instantly, even on slow connections.' },
-  { Icon: Browser,      title: 'No app store needed',    desc: "There's nothing to download or update. Improvements roll out automatically in the background." },
-]
-
-const IOS_STEPS = [
-  'Open app.coveyspace.com in Safari',
-  'Tap the Share button (box with arrow) at the bottom',
-  'Scroll down and tap "Add to Home Screen"',
-  'Tap "Add" in the top right',
-]
-
-const ANDROID_STEPS = [
-  'Open app.coveyspace.com in Chrome',
-  'Tap the three-dot menu in the top right',
-  'Tap "Add to Home Screen" or "Install App"',
-  'Tap "Add" to confirm',
+// ── Install (one short band; the app shows its own install banner after sign-up) ──
+const INSTALL = [
+  { device: 'iPhone or iPad', how: 'Open app.coveyspace.com in Safari, tap Share, then Add to Home Screen.' },
+  { device: 'Android',        how: 'Open app.coveyspace.com in Chrome, tap the ⋮ menu, then Install app.' },
 ]
 
 // ── FAQ ───────────────────────────────────────────────
@@ -161,311 +142,96 @@ const FAQS = [
   { q: 'How is this different from Flocknote or a group text?', a: "Flocknote is an outbound communication tool, great for email and text blasts to people who may not open an app. A group text works for quick messages. Coveyspace is a two-way space where members post prayer requests, claim a dish, sign up to serve and message one another. It replaces the group text, the sign-up spreadsheet and the prayer chain with one place built for how a small group runs each week." },
 ]
 
-// ── GSAP SplitText heading ─────────────────────────────
-function SplitHeading({ children, className = '', delay = 0, as: Tag = 'h2' }) {
-  const ref = useRef(null)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    const split = new SplitText(el, { type: 'chars,words', wordsClass: 'split-word' })
-
-    const ctx = gsap.context(() => {
-      gsap.from(split.chars, {
-        y: '110%',
-        opacity: 0,
-        duration: 0.65,
-        ease: 'back.out(1.4)',
-        stagger: { each: 0.018, from: 'start' },
-        delay,
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse',
-        },
-      })
-    })
-
-    return () => {
-      ctx.revert()
-      split.revert()
-    }
-  }, [delay])
+// ── A week in your group: day tabs with the phone beside them ──
+function WeekTour() {
+  const [active, setActive] = useState(0)
+  const tabs = useRef([])
+  const touchX = useRef(null)
+  const n = FEATURE_TOUR.length
+  const select = (i, focus) => {
+    const next = (i + n) % n
+    setActive(next)
+    if (focus) tabs.current[next]?.focus()
+  }
+  const onKeyDown = e => {
+    const to = { ArrowRight: active + 1, ArrowLeft: active - 1, Home: 0, End: n - 1 }[e.key]
+    if (to === undefined) return
+    e.preventDefault()
+    select(to, true)
+  }
+  const swipeStart = e => { touchX.current = e.touches[0].clientX }
+  const swipeEnd = e => {
+    if (touchX.current === null) return
+    const dx = touchX.current - e.changedTouches[0].clientX
+    if (Math.abs(dx) > 40) select(active + (dx > 0 ? 1 : -1))
+    touchX.current = null
+  }
+  const f = FEATURE_TOUR[active]
+  const next = FEATURE_TOUR[(active + 1) % n]
 
   return (
-    <Tag ref={ref} className={className} style={{ overflow: 'hidden', paddingBottom: '0.15em' }}>
-      {children}
-    </Tag>
+    <div className="max-w-5xl mx-auto px-6 pb-16">
+      <div role="tablist" aria-label="Days of the week" onKeyDown={onKeyDown} className="flex gap-2 overflow-x-auto scrollbar-hide -mx-6 px-6 py-1 sm:justify-center">
+        {FEATURE_TOUR.map((t, i) => (
+          <button
+            key={t.day}
+            ref={el => { tabs.current[i] = el }}
+            role="tab"
+            id={`day-tab-${i}`}
+            aria-selected={i === active}
+            aria-controls="day-panel"
+            tabIndex={i === active ? 0 : -1}
+            onClick={() => select(i)}
+            className={`shrink-0 min-h-11 px-3 sm:px-4 rounded-full border text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jade-700 ${i === active ? 'bg-jade-700 border-jade-700 text-white' : 'bg-white border-stone-200 text-stone-700 hover:border-stone-400'}`}
+          >
+            <span className="sm:hidden">{t.day.slice(0, 3)}</span>
+            <span className="hidden sm:inline">{t.day}</span>
+          </button>
+        ))}
+      </div>
+
+      <div id="day-panel" role="tabpanel" aria-labelledby={`day-tab-${active}`} className="mt-10 flex flex-col lg:flex-row items-center gap-10 lg:gap-20">
+        <div key={active} className="flex-1 min-w-0 text-center lg:text-left tab-in">
+          <div className={`w-11 h-11 rounded-xl inline-flex items-center justify-center mb-4 ${f.color}`}>
+            <f.Icon size={22} weight="fill" aria-hidden="true" />
+          </div>
+          <p className="text-sm font-bold uppercase tracking-wider text-jade-700 mb-1.5">{f.day}</p>
+          <h3 className="font-display text-3xl sm:text-4xl text-stone-800 mb-3">{f.title}</h3>
+          <p className="text-stone-600 leading-relaxed max-w-md mx-auto lg:mx-0">{f.description}</p>
+          <button
+            onClick={() => select(active + 1)}
+            className="mt-6 inline-flex items-center gap-1.5 min-h-11 font-semibold text-jade-700 hover:text-stone-900"
+          >
+            {active === n - 1 ? 'Back to' : 'Next:'} {next.day} <ArrowRight size={16} weight="bold" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="w-52 sm:w-60 shrink-0" onTouchStart={swipeStart} onTouchEnd={swipeEnd}>
+          <div className="p-2 bg-stone-800 rounded-[1.75rem] shadow-2xl">
+            <div className="relative rounded-[1.25rem] overflow-hidden" style={{ aspectRatio: '600 / 1298' }}>
+              {FEATURE_TOUR.map((t, i) => (
+                <img
+                  key={t.day}
+                  src={t.screenshot}
+                  alt={i === active ? t.alt : ''}
+                  aria-hidden={i !== active}
+                  width="600"
+                  height="1298"
+                  loading="lazy"
+                  className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-300 motion-reduce:transition-none ${i === active ? 'opacity-100' : 'opacity-0'}`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   )
 }
 
 export default function LandingPage() {
-  const [leaving,     setLeaving]     = useState(false)
-  const [openFaq,     setOpenFaq]     = useState(null)
-  const [activeSlide, setActiveSlide] = useState(0)
-  const touchStartX = useRef(null)
+  const [openFaq, setOpenFaq] = useState(null)
   const reduceMotion = useReducedMotion()
-
-  // Refs for GSAP targets
-  const heroPhoneRef     = useRef(null)
-  const heroSectionRef   = useRef(null)
-  const tourSectionRef   = useRef(null)
-  const featureRefs      = useRef([])
-  const phoneImgRefs     = useRef([])
-  const stepsRef         = useRef(null)
-  const connectorRef     = useRef(null)
-  const stepNumRefs      = useRef([])
-  const ctaSectionRef    = useRef(null)
-  const diffSectionRef   = useRef(null)
-  const diffBlobRef      = useRef(null)
-  const storyRef         = useRef(null)
-  const benefitsRef      = useRef(null)
-  const benefitCardRefs  = useRef([])
-
-  // ── All GSAP scroll animations ──────────────────────
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    const mm = gsap.matchMedia()
-    const ctx = gsap.context(() => {
-
-      // ─ Hero phone: subtle 3D tilt + parallax on scroll out ─
-      if (heroPhoneRef.current && heroSectionRef.current) {
-        gsap.fromTo(heroPhoneRef.current,
-          { rotateY: 12, rotateX: 4 },
-          {
-            rotateY: 0,
-            rotateX: 0,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: heroSectionRef.current,
-              start: 'top top',
-              end: 'bottom top',
-              scrub: 1.5,
-            },
-          }
-        )
-        // Parallax: phone rises as hero scrolls away
-        gsap.to(heroPhoneRef.current, {
-          y: -60,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: heroSectionRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        })
-      }
-
-      // ─ How it works: step counters animate in ──────────
-      if (stepsRef.current) {
-        stepNumRefs.current.forEach((el, i) => {
-          if (!el) return
-          gsap.from(el, {
-            scale: 0,
-            opacity: 0,
-            duration: 0.6,
-            ease: 'back.out(2)',
-            delay: i * 0.12,
-            scrollTrigger: {
-              trigger: stepsRef.current,
-              start: 'top 75%',
-              toggleActions: 'play none none reverse',
-            },
-          })
-        })
-
-        // Connector line draw
-        if (connectorRef.current) {
-          gsap.fromTo(connectorRef.current,
-            { scaleX: 0, transformOrigin: 'left center' },
-            {
-              scaleX: 1,
-              duration: 1.2,
-              ease: 'power2.inOut',
-              scrollTrigger: {
-                trigger: stepsRef.current,
-                start: 'top 75%',
-                toggleActions: 'play none none reverse',
-              },
-            }
-          )
-        }
-      }
-
-      // ─ Feature tour: pinned scrub (desktop only) ─────────
-      mm.add('(min-width: 1024px)', () => {
-        if (!tourSectionRef.current || featureRefs.current.length === 0) return
-
-        const totalFeatures = FEATURE_TOUR.length
-        const scrollDistance = totalFeatures * window.innerHeight
-
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: tourSectionRef.current,
-            pin: true,
-            scrub: 1.2,
-            start: 'top top',
-            end: '+=' + scrollDistance,
-            invalidateOnRefresh: true,
-          },
-        })
-
-        // Each step: current text fades out/slides up, next fades in/slides up from below
-        // Phone image crossfades in sync
-        featureRefs.current.forEach((el, i) => {
-          if (!el) return
-          const img = phoneImgRefs.current[i]
-          if (i === 0) {
-            gsap.set(el, { opacity: 1, y: 0 })
-            if (img) gsap.set(img, { opacity: 1 })
-            return
-          }
-          // Start hidden
-          gsap.set(el, { opacity: 0, y: 40 })
-          if (img) gsap.set(img, { opacity: 0 })
-
-          const prev = featureRefs.current[i - 1]
-          const prevImg = phoneImgRefs.current[i - 1]
-          const segDuration = 1 / totalFeatures
-
-          tl.to(prev,    { opacity: 0, y: -40, duration: segDuration * 0.4, ease: 'power1.inOut' }, (i - 1) * segDuration)
-          if (prevImg) tl.to(prevImg, { opacity: 0, duration: segDuration * 0.4, ease: 'none' }, '<')
-          tl.to(el,      { opacity: 1, y: 0,   duration: segDuration * 0.5, ease: 'power2.out'  }, (i - 1) * segDuration + segDuration * 0.3)
-          if (img) tl.to(img, { opacity: 1, duration: segDuration * 0.5, ease: 'none' }, '<')
-        })
-      })
-
-      // ─ "What makes us different" blob parallax ─────────
-      if (diffBlobRef.current && diffSectionRef.current) {
-        gsap.to(diffBlobRef.current, {
-          y: -160,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: diffSectionRef.current,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true,
-          },
-        })
-      }
-
-      // ─ Diff cards: stagger in from below ───────────────
-      if (diffSectionRef.current) {
-        const cards = diffSectionRef.current.querySelectorAll('.diff-card')
-        gsap.from(cards, {
-          y: 50,
-          opacity: 0,
-          duration: 0.7,
-          ease: 'power3.out',
-          stagger: 0.1,
-          scrollTrigger: {
-            trigger: diffSectionRef.current,
-            start: 'top 70%',
-            toggleActions: 'play none none reverse',
-          },
-        })
-      }
-
-      // ─ Story paragraphs: gentle parallax (desktop only) ──
-      mm.add('(min-width: 1024px)', () => {
-        if (!storyRef.current) return
-        const paras = storyRef.current.querySelectorAll('.story-para')
-        paras.forEach((p, i) => {
-          const direction = i % 2 === 0 ? 1 : -1
-          gsap.to(p, {
-            y: direction * -20,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: p,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true,
-            },
-          })
-        })
-      })
-
-      // ─ Benefit cards: stagger on scroll ─────────────────
-      if (benefitsRef.current) {
-        gsap.from(benefitCardRefs.current.filter(Boolean), {
-          y: 40,
-          opacity: 0,
-          scale: 0.95,
-          duration: 0.65,
-          ease: 'power3.out',
-          stagger: 0.08,
-          scrollTrigger: {
-            trigger: benefitsRef.current,
-            start: 'top 75%',
-            toggleActions: 'play none none reverse',
-          },
-        })
-      }
-
-      // ─ CTA background color scrub (stone-50 → jade) ────
-      if (ctaSectionRef.current) {
-        // The section above CTA is stone-50; scrub the background
-        // color transition over 80vh before CTA hits the top
-        gsap.fromTo(ctaSectionRef.current,
-          { backgroundColor: '#fafaf9' }, // stone-50
-          {
-            backgroundColor: '#C4622D', // jade
-            ease: 'none',
-            scrollTrigger: {
-              trigger: ctaSectionRef.current,
-              start: 'top 80%',
-              end: 'top top',
-              scrub: true,
-            },
-          }
-        )
-
-        // CTA content rises on entrance — no opacity here since SplitText
-        // handles the heading chars and the button has its own Framer animation
-        const content = ctaSectionRef.current.querySelector('.cta-content')
-        if (content) {
-          gsap.from(content, {
-            y: 40,
-            duration: 0.8,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: ctaSectionRef.current,
-              start: 'top 60%',
-              toggleActions: 'play none none reverse',
-            },
-          })
-        }
-      }
-
-    }) // end gsap.context
-
-    return () => {
-      ctx.revert()
-      mm.revert()
-    }
-  }, [])
-
-  function handleTouchStart(e) { touchStartX.current = e.touches[0].clientX }
-  function handleTouchEnd(e) {
-    if (touchStartX.current === null) return
-    const delta = touchStartX.current - e.changedTouches[0].clientX
-    if (Math.abs(delta) > 40) {
-      if (delta > 0) setActiveSlide(s => Math.min(s + 1, FEATURE_TOUR.length - 1))
-      else           setActiveSlide(s => Math.max(s - 1, 0))
-    }
-    touchStartX.current = null
-  }
-
-  function goToSignup(button) {
-    if (leaving) return
-    trackSignupClick(button)
-    setLeaving(true)
-    setTimeout(() => { window.location.href = SIGNUP_URL }, 350)
-  }
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -489,7 +255,7 @@ export default function LandingPage() {
   }
 
   return (
-    <div className={`min-h-screen bg-white font-sans transition-[opacity,transform] duration-300 ease-in-out ${leaving ? 'opacity-0 translate-y-3' : 'opacity-100'}`}>
+    <div className="min-h-screen bg-white font-sans">
       <Helmet>
         <title>Coveyspace — Community Group App for Meals, Prayer &amp; Chat</title>
         <meta name="description" content="The all-in-one app for church small groups, house churches and Bible study groups. Meal sign-ups, group chat, prayer requests, discussion guides and more." />
@@ -511,8 +277,8 @@ export default function LandingPage() {
       <Nav />
       <main>
 
-      {/* ── Hero ──────────────────────────────────────── */}
-      <section ref={heroSectionRef} className="bg-gradient-to-b from-jade-50 to-white px-6 pt-20 pb-10 lg:pt-28 lg:pb-24">
+      {/* ── Hero: the page's one animated moment ─────── */}
+      <section className="bg-gradient-to-b from-jade-50 to-white px-6 pt-20 pb-10 lg:pt-28 lg:pb-24">
         <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-12 lg:gap-10">
 
           <div className="flex-1 lg:flex-[3] text-center lg:text-left">
@@ -520,7 +286,7 @@ export default function LandingPage() {
               {['One place for your', 'whole group.'].map((line, li) => (
                 <div key={li} style={{ overflow: 'hidden', paddingBottom: '0.12em', marginBottom: '-0.12em' }}>
                   <motion.span
-                    initial={{ y: '110%' }}
+                    initial={reduceMotion ? false : { y: '110%' }}
                     animate={{ y: 0 }}
                     transition={{ duration: 0.9, delay: 0.08 + li * 0.18, ease: [0.22, 1, 0.36, 1] }}
                     style={{ display: 'block' }}
@@ -532,35 +298,27 @@ export default function LandingPage() {
             </h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.28, ease: EASE_SPRING }}
-              className="text-stone-500 text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8"
+              className="text-stone-600 text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8"
             >
               Meal sign-ups, prayer requests and group chat in one app made for church small groups, house churches and Bible study groups. It’s free for groups and ready in minutes.
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.42, ease: EASE_SPRING }}
               className="flex flex-col items-center lg:items-start gap-5"
             >
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3">
-              <motion.button
-                onClick={() => goToSignup('top')}
-                disabled={leaving}
-                whileHover={{ scale: 1.03, transition: { type: 'spring', stiffness: 400, damping: 25 } }}
-                whileTap={{ scale: 0.97 }}
-                animate={{ scale: [1, 1.06, 1] }}
-                transition={{ delay: 2.5, duration: 0.55, ease: 'easeInOut', times: [0, 0.5, 1] }}
-                className="inline-flex items-center gap-2 px-7 py-3.5 bg-jade-700 text-white font-semibold uppercase tracking-[0.08em] text-sm rounded-md hover:bg-stone-800 transition-colors shadow-md disabled:opacity-60 disabled:cursor-not-allowed"
-              >
-                Sign up for free <ArrowRight size={18} weight="bold" />
-              </motion.button>
-              <a href="#features" className="inline-flex items-center min-h-11 text-base font-semibold text-stone-700 hover:text-stone-900 underline-offset-4 hover:underline">
-                See what’s inside
-              </a>
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                <a href={START_URL} onClick={() => trackSignupClick('top')} className={`${BTN} bg-jade-700 text-white hover:bg-stone-800 shadow-md`}>
+                  Start a group <ArrowRight size={18} weight="bold" aria-hidden="true" />
+                </a>
+                <a href={JOIN_URL} onClick={() => trackSignupClick('join')} className={`${BTN} border border-stone-300 bg-white text-stone-800 hover:border-stone-500`}>
+                  Join with an invite code
+                </a>
               </div>
               <p className="text-sm text-stone-600 max-w-md">
                 Made by a small group meal coordinator in Portland, OR
@@ -568,132 +326,36 @@ export default function LandingPage() {
             </motion.div>
           </div>
 
-          {/* Hero phone — GSAP controls 3D tilt + parallax on desktop. On phones it sits under the
-              buttons, cropped to the top of the screen so the app shows without a long scroll. */}
+          {/* On phones the phone sits under the buttons, cropped to the top of the screen */}
           <div className="flex flex-1 items-center justify-center">
-            <div ref={heroPhoneRef} style={{ transformPerspective: 1200, willChange: 'transform' }}>
-              <motion.div
-                animate={reduceMotion ? undefined : { y: [0, -12, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                <div className="relative w-60 lg:w-64 p-2.5 bg-stone-800 rounded-[2rem] shadow-2xl max-h-[360px] lg:max-h-none overflow-hidden">
-                  <div className="rounded-[1.5rem] overflow-hidden">
-                    <img
-                      src="/screenshots/home-screen.jpg"
-                      alt="The Coveyspace home screen: this week's announcement, the latest chat message, someone to pray for, Thursday's meal and Saturday's hike"
-                      width="600"
-                      height="1298"
-                      className="w-full h-auto block"
-                    />
-                  </div>
-                  <div aria-hidden="true" className="lg:hidden absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white via-white/80 to-transparent" />
+            <motion.div
+              animate={reduceMotion ? undefined : { y: [0, -12, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <div className="relative w-60 lg:w-64 p-2.5 bg-stone-800 rounded-[2rem] shadow-2xl max-h-[360px] lg:max-h-none overflow-hidden">
+                <div className="rounded-[1.5rem] overflow-hidden">
+                  <img
+                    src="/screenshots/home-screen.jpg"
+                    alt="The Coveyspace home screen: this week's announcement, the latest chat message, someone to pray for, Thursday's meal and Saturday's hike"
+                    width="600"
+                    height="1298"
+                    className="w-full h-auto block"
+                  />
                 </div>
-              </motion.div>
-            </div>
+                <div aria-hidden="true" className="lg:hidden absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white via-white/80 to-transparent" />
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* ── App Tour ─────────────────────────────────── */}
-      <section id="features" className="bg-white scroll-mt-16">
+      {/* ── A week in your group ─────────────────────── */}
+      <section id="features" className="bg-white scroll-mt-20">
         <div className="px-6 pt-14 pb-8 text-center">
-          <SplitHeading className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-2">
-            A week in your group.
-          </SplitHeading>
-          <FadeUp delay={0.3}>
-            <p className="text-stone-500 text-base max-w-xl mx-auto">Spend a week with the Thursday Night Group, from Sunday’s discussion questions to Saturday’s service project.</p>
-          </FadeUp>
+          <h2 className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-2">A week in your group.</h2>
+          <p className="text-stone-500 text-base max-w-xl mx-auto">Spend a week with the Thursday Night Group, from Sunday’s discussion questions to Saturday’s service project.</p>
         </div>
-
-        {/* Mobile: swipeable carousel (unchanged) */}
-        <FadeUp className="lg:hidden px-6 pt-10 pb-6">
-          <div
-            className="overflow-hidden"
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-            style={{ touchAction: 'pan-y' }}
-          >
-            <div
-              className="flex transition-transform duration-300 ease-in-out"
-              style={{ transform: `translateX(-${activeSlide * 100}%)` }}
-            >
-              {FEATURE_TOUR.map((feature) => (
-                <div key={feature.title} className="w-full shrink-0 flex flex-col items-center text-center px-2">
-                  <div className="w-36 p-1.5 bg-stone-800 rounded-[1.75rem] shadow-2xl mb-5">
-                    <div className="rounded-[1.25rem] overflow-hidden">
-                      <img src={feature.screenshot} alt={feature.alt} loading="lazy" className="w-full h-auto block" />
-                    </div>
-                  </div>
-                  <div className={`w-9 h-9 rounded-xl flex items-center justify-center mb-2.5 ${feature.color}`}>
-                    <feature.Icon size={18} weight="fill" />
-                  </div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-jade-700 mb-1">{feature.day}</p>
-                  <h3 className="font-semibold text-xl text-stone-800 mb-2">{feature.title}</h3>
-                  <p className="text-stone-500 text-sm leading-relaxed max-w-xs mx-auto">{feature.shortDesc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="flex justify-center items-center gap-2 mt-5">
-            {FEATURE_TOUR.map((_, i) => (
-              <button key={i} onClick={() => setActiveSlide(i)} aria-label={`Go to slide ${i + 1}: ${FEATURE_TOUR[i].title}`} className={`h-2 rounded-full transition-all duration-300 ${i === activeSlide ? 'w-6 bg-jade' : 'w-2 bg-stone-300'}`} />
-            ))}
-          </div>
-          <div className="flex justify-between items-center mt-4 text-sm font-semibold">
-            <button onClick={() => setActiveSlide(s => Math.max(s - 1, 0))} disabled={activeSlide === 0} aria-label="Previous slide" className="px-4 py-2 rounded-xl text-stone-400 disabled:opacity-0 transition-opacity">← Prev</button>
-            <span aria-live="polite" aria-atomic="true" className="text-stone-500 text-xs">{activeSlide + 1} / {FEATURE_TOUR.length}</span>
-            <button onClick={() => setActiveSlide(s => Math.min(s + 1, FEATURE_TOUR.length - 1))} disabled={activeSlide === FEATURE_TOUR.length - 1} aria-label="Next slide" className="px-4 py-2 rounded-xl text-stone-400 disabled:opacity-0 transition-opacity">Next →</button>
-          </div>
-        </FadeUp>
-
-        {/* Desktop: GSAP pinned scroll tour */}
-        <div ref={tourSectionRef} className="hidden lg:block">
-          <div className="px-6">
-            <div className="max-w-5xl mx-auto flex gap-20" style={{ height: '100vh' }}>
-
-              {/* Left: feature items stacked absolutely so the column stays 100vh tall.
-                  GSAP crossfades between them — no natural-flow stacking needed. */}
-              <div className="flex-1 relative">
-                {FEATURE_TOUR.map((feature, i) => (
-                  <div
-                    key={feature.title}
-                    ref={el => { featureRefs.current[i] = el }}
-                    className="absolute inset-0 flex flex-col justify-center pr-4"
-                    style={{ opacity: i === 0 ? 1 : 0 }}
-                  >
-                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-4 ${feature.color}`}>
-                      <feature.Icon size={20} weight="fill" />
-                    </div>
-                    <p className="text-sm font-bold uppercase tracking-wider text-jade-700 mb-1.5">{feature.day}</p>
-                    <h3 className="font-semibold text-2xl sm:text-3xl text-stone-800 mb-3">{feature.title}</h3>
-                    <p className="text-stone-500 text-sm leading-relaxed max-w-md">{feature.description}</p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Right: phone centered vertically via flex — sticky is unnecessary
-                  inside a GSAP-pinned (position:fixed) section. */}
-              <div className="w-52 shrink-0 flex items-center">
-                <div className="p-2 bg-stone-800 rounded-[1.75rem] shadow-2xl w-full">
-                  <div className="rounded-[1.25rem] overflow-hidden relative" style={{ paddingBottom: '216%' }}>
-                    {FEATURE_TOUR.map((f, i) => (
-                      <img
-                        key={f.title}
-                        ref={el => { phoneImgRefs.current[i] = el }}
-                        src={f.screenshot}
-                        alt={f.alt}
-                        loading="lazy"
-                        className="absolute inset-0 w-full h-full object-cover object-top"
-                        style={{ opacity: i === 0 ? 1 : 0 }}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
+        <WeekTour />
       </section>
 
       {/* ── Also included + for churches ─────────────── */}
@@ -726,7 +388,7 @@ export default function LandingPage() {
                 ))}
               </ul>
             </div>
-            <PageLink to="/churches" className="inline-flex items-center justify-center gap-2 self-start lg:self-center px-5 py-3 rounded-xl bg-white border border-stone-200 font-semibold text-stone-800 hover:border-stone-300 transition-colors">
+            <PageLink to="/churches" className="inline-flex items-center justify-center gap-2 self-start lg:self-center px-5 py-3 rounded-md bg-white border border-stone-200 font-semibold text-stone-800 hover:border-stone-400 transition-colors">
               Coveyspace for churches <ArrowRight size={16} weight="bold" aria-hidden="true" />
             </PageLink>
           </div>
@@ -734,280 +396,135 @@ export default function LandingPage() {
       </section>
 
       {/* ── How it works ─────────────────────────────── */}
-      <section className="px-6 py-20 bg-stone-50">
+      <section id="how-it-works" className="px-6 py-20 bg-stone-50 scroll-mt-16">
         <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-14">
-            <SplitHeading className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-3">
-              Up and running in minutes.
-            </SplitHeading>
-          </div>
-
-          <div ref={stepsRef} className="relative grid grid-cols-1 md:grid-cols-3 gap-10">
-            {/* Connector line — spans circle center to circle center across all 3 columns */}
+          <h2 className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-14 text-center">Up and running in minutes.</h2>
+          <ol className="relative grid grid-cols-1 md:grid-cols-3 gap-10">
+            {/* Dashed line from the first step's circle to the last */}
             <div
-              ref={connectorRef}
+              aria-hidden="true"
               className="hidden md:block absolute border-t-2 border-dashed border-ember/50 pointer-events-none"
               style={{ top: '20px', left: 'calc(100% / 6)', right: 'calc(100% / 6)' }}
             />
-
-            {STEPS.map(({ step, title, desc }, i) => (
-              <div key={step} className="flex flex-col items-center text-center">
-                <div
-                  ref={el => { stepNumRefs.current[i] = el }}
-                  className="w-10 h-10 rounded-full bg-jade-700 text-white font-display text-xl flex items-center justify-center mb-4 shrink-0 relative z-10"
-                >
+            {STEPS.map(({ step, title, desc }) => (
+              <li key={step} className="flex flex-col items-center text-center">
+                <span className="w-10 h-10 rounded-full bg-jade-700 text-white font-display text-xl flex items-center justify-center mb-4 shrink-0 relative z-10" aria-hidden="true">
                   {step}
-                </div>
-                <FadeUp delay={i * 0.1}>
-                  <h3 className="font-semibold text-stone-800 text-lg mb-2">{title}</h3>
-                  <p className="text-stone-500 text-sm leading-relaxed">{desc}</p>
-                </FadeUp>
-              </div>
+                </span>
+                <h3 className="font-semibold text-stone-800 text-lg mb-2">{title}</h3>
+                <p className="text-stone-500 text-sm leading-relaxed">{desc}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
       {/* ── What makes Coveyspace different ──────────── */}
-      <section ref={diffSectionRef} className="px-6 py-20 bg-stone-50 relative overflow-hidden">
-        <div ref={diffBlobRef} aria-hidden="true" className="absolute -right-40 -top-40 w-[560px] h-[560px] rounded-full bg-jade/[0.06] pointer-events-none" />
+      <section className="px-6 py-20 bg-stone-50 relative overflow-hidden">
+        <div aria-hidden="true" className="absolute -right-40 -top-40 w-[560px] h-[560px] rounded-full bg-jade/[0.06] pointer-events-none" />
         <div className="max-w-4xl mx-auto relative">
           <div className="text-center mb-12">
-            <SplitHeading className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-3">
-              What makes Coveyspace different.
-            </SplitHeading>
-            <FadeUp delay={0.3}>
-              <p className="text-stone-500 text-sm">
-                Designed specifically for small groups who share life together week after week.
-              </p>
-            </FadeUp>
+            <h2 className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-3">What makes Coveyspace different.</h2>
+            <p className="text-stone-500 text-sm">Designed specifically for small groups who share life together week after week.</p>
           </div>
-
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {DIFF_CARDS.map(({ label, title, desc }) => (
-              <motion.div
-                key={label}
-                className="diff-card rounded-2xl border border-stone-200 bg-white p-6"
-                whileHover={{ rotateX: -4, rotateY: 6, y: -10, scale: 1.04, boxShadow: '0 24px 48px -8px rgba(0,0,0,0.14)' }}
-                transition={{ type: 'spring', stiffness: 280, damping: 18 }}
-                style={{ transformPerspective: 900 }}
-              >
+              <div key={label} className="rounded-2xl border border-stone-200 bg-white p-6">
                 <p className="text-xs font-semibold uppercase tracking-widest text-stone-500 mb-2">{label}</p>
                 <h3 className="font-semibold text-stone-800 text-base mb-2 leading-snug">{title}</h3>
                 <p className="text-stone-500 text-sm leading-relaxed">{desc}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* ── Our Story ─────────────────────────────────── */}
-      <section ref={storyRef} id="about" className="px-6 py-20 bg-white">
+      <section id="about" className="px-6 py-20 bg-white scroll-mt-16">
         <div className="max-w-2xl mx-auto">
-          <div className="text-center mb-10">
-            <SplitHeading className="font-display font-normal text-3xl sm:text-4xl text-stone-800">
-              Our Story
-            </SplitHeading>
-          </div>
-
+          <h2 className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-10 text-center">Our Story</h2>
           <div className="flex flex-col gap-5 text-stone-600 text-[1.0625rem] leading-relaxed">
-            {[
-              "Hi, I’m Vuong, the founder of Coveyspace. My wife and I are the meal coordinators for our community group at Bridgetown Church. Each week we share a meal and work through a discussion guide, and once a month we serve together. We love it, but the weekly coordination was getting hard.",
-              "I’d built web apps before, so I set out to solve the problem for our group. I started with meals and soon realized everything else could live in the same place: chat, prayer requests, birthdays, service schedules and discussion guides.",
-              "My hope is that Coveyspace keeps your group organized so you can spend less time coordinating and more time on spiritual formation.",
-            ].map((text, i) => (
-              <FadeUp key={i} delay={i * 0.1} className="story-para">
-                <p>{text}</p>
-              </FadeUp>
-            ))}
-            <FadeUp delay={0.3} className="story-para">
-              <p className="font-semibold text-stone-800">Vuong Tran, Founder</p>
-            </FadeUp>
+            <p>Hi, I’m Vuong, the founder of Coveyspace. My wife and I are the meal coordinators for our community group at Bridgetown Church. Each week we share a meal and work through a discussion guide, and once a month we serve together. We love it, but the weekly coordination was getting hard.</p>
+            <p>I’d built web apps before, so I set out to solve the problem for our group. I started with meals and soon realized everything else could live in the same place: chat, prayer requests, birthdays, service schedules and discussion guides.</p>
+            <p>My hope is that Coveyspace keeps your group organized so you can spend less time coordinating and more time on spiritual formation.</p>
+            <p className="font-semibold text-stone-800">Vuong Tran, Founder</p>
           </div>
         </div>
       </section>
 
-      {/* ── Install App ───────────────────────────────── */}
-      <section id="install" className="px-6 py-20 bg-stone-50">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <SplitHeading className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-4">
-              Use it like an app.
-            </SplitHeading>
-            <FadeUp delay={0.2}>
-              <p className="text-stone-500 text-base max-w-xl mx-auto">
-                Coveyspace is a web app, so there’s no app store involved. Add it to your home screen in seconds and it works like any other app.
-              </p>
-            </FadeUp>
+      {/* ── Install: one short band ───────────────────── */}
+      <section id="install" aria-labelledby="install-title" className="px-6 py-10 bg-stone-50 scroll-mt-16">
+        <div className="max-w-4xl mx-auto flex flex-col md:flex-row md:items-center gap-5 md:gap-10">
+          <div className="flex items-center gap-3.5 md:w-64 shrink-0">
+            <span className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-jade-50 text-jade-700">
+              <DeviceMobile size={20} weight="fill" aria-hidden="true" />
+            </span>
+            <div>
+              <h2 id="install-title" className="font-display font-normal text-xl text-stone-800">Use it like an app</h2>
+              <p className="text-sm text-stone-500">No app store needed</p>
+            </div>
           </div>
-
-          <div ref={benefitsRef} className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-14">
-            {BENEFITS.map(({ Icon, title, desc }, i) => (
-              <div
-                key={title}
-                ref={el => { benefitCardRefs.current[i] = el }}
-              >
-                <motion.div
-                  whileHover={{ rotateX: -4, rotateY: 6, y: -10, scale: 1.04, boxShadow: '0 24px 48px -8px rgba(0,0,0,0.14)', transition: { type: 'spring', stiffness: 280, damping: 18 } }}
-                  style={{ transformPerspective: 900 }}
-                  className="flex items-start gap-4 p-5 rounded-2xl border border-stone-200 bg-white shadow-sm h-full"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-jade/10 text-jade flex items-center justify-center shrink-0">
-                    <Icon size={20} weight="fill" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-stone-800 mb-1 text-sm">{title}</h3>
-                    <p className="text-stone-500 text-sm leading-relaxed">{desc}</p>
-                  </div>
-                </motion.div>
+          <dl className="flex-1 grid sm:grid-cols-2 gap-4">
+            {INSTALL.map(({ device, how }) => (
+              <div key={device}>
+                <dt className="text-xs font-semibold uppercase tracking-widest text-stone-500 mb-1">{device}</dt>
+                <dd className="text-sm text-stone-600 leading-relaxed">{how}</dd>
               </div>
             ))}
-          </div>
-
-          <div className="flex flex-col lg:flex-row lg:items-center gap-12">
-            <div className="flex-1 flex flex-col gap-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <FadeUp delay={0.1}>
-                  <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6">
-                    <p className="text-xs font-semibold text-stone-500 uppercase tracking-widest mb-5">iPhone / iPad</p>
-                    <ol className="flex flex-col gap-4">
-                      {IOS_STEPS.map((step, i) => (
-                        <li key={i} className="flex items-start gap-3">
-                          <span className="w-6 h-6 rounded-full bg-jade/10 text-jade text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">{i + 1}</span>
-                          <p className="text-stone-600 text-sm leading-relaxed">{step}</p>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                </FadeUp>
-                <FadeUp delay={0.2}>
-                  <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6">
-                    <p className="text-xs font-semibold text-stone-500 uppercase tracking-widest mb-5">Android</p>
-                    <ol className="flex flex-col gap-4">
-                      {ANDROID_STEPS.map((step, i) => (
-                        <li key={i} className="flex items-start gap-3">
-                          <span className="w-6 h-6 rounded-full bg-jade/10 text-jade text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">{i + 1}</span>
-                          <p className="text-stone-600 text-sm leading-relaxed">{step}</p>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                </FadeUp>
-              </div>
-            </div>
-
-            <div className="flex justify-center shrink-0">
-              <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                <div className="w-52 lg:w-56 p-2 bg-stone-800 rounded-[1.75rem] shadow-2xl">
-                  <div className="rounded-[1.25rem] overflow-hidden">
-                    <img src="/screenshots/add-to-home-2.jpg" alt="Add to Home Screen prompt in Safari" loading="lazy" className="w-full h-auto block" />
-                  </div>
-                </div>
-              </motion.div>
-            </div>
-          </div>
+          </dl>
         </div>
       </section>
 
       {/* ── FAQ ───────────────────────────────────────── */}
-      <section className="px-6 pt-20 pb-28 bg-white">
+      <section id="faq" className="px-6 pt-20 pb-24 bg-white scroll-mt-16">
         <div className="max-w-2xl mx-auto">
-          <SplitHeading className="font-display font-normal text-3xl sm:text-4xl text-stone-800 text-center mb-10">
-            Common questions.
-          </SplitHeading>
-
-          <FadeUp delay={0.1}>
-            <div className="flex flex-col divide-y divide-stone-200 border border-stone-200 rounded-2xl overflow-hidden">
-              {FAQS.map(({ q, a }, i) => (
-                <div key={i} className="bg-white">
-                  <button
-                    onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                    aria-expanded={openFaq === i}
-                    aria-controls={`faq-answer-${i}`}
-                    className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left hover:bg-stone-50 transition-colors"
-                  >
-                    <span className="font-semibold text-stone-800 text-sm leading-snug">{q}</span>
+          <h2 className="font-display font-normal text-3xl sm:text-4xl text-stone-800 text-center mb-10">Common questions.</h2>
+          <div className="flex flex-col divide-y divide-stone-200 border border-stone-200 rounded-2xl overflow-hidden">
+            {FAQS.map(({ q, a }, i) => (
+              <div key={i} className="bg-white">
+                <button
+                  onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                  aria-expanded={openFaq === i}
+                  aria-controls={`faq-answer-${i}`}
+                  className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left hover:bg-stone-50 transition-colors"
+                >
+                  <span className="font-semibold text-stone-800 leading-snug">{q}</span>
+                  <Plus size={16} weight="bold" aria-hidden="true" className={`shrink-0 transition-transform duration-200 motion-reduce:transition-none ${openFaq === i ? 'rotate-45 text-jade-700' : 'text-stone-500'}`} />
+                </button>
+                <AnimatePresence initial={false}>
+                  {openFaq === i && (
                     <motion.div
-                      animate={{ rotate: openFaq === i ? 45 : 0 }}
-                      transition={{ duration: 0.2, ease: 'easeInOut' }}
-                      className="shrink-0"
+                      key="answer"
+                      id={`faq-answer-${i}`}
+                      initial={reduceMotion ? false : { height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={reduceMotion ? undefined : { height: 0, opacity: 0 }}
+                      transition={{ duration: 0.25, ease: 'easeInOut' }}
+                      style={{ overflow: 'hidden' }}
                     >
-                      <Plus size={16} weight="bold" className={openFaq === i ? 'text-jade' : 'text-stone-400'} />
+                      <p className="px-6 pb-5 text-stone-600 leading-relaxed">{a}</p>
                     </motion.div>
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {openFaq === i && (
-                      <motion.div
-                        key="answer"
-                        id={`faq-answer-${i}`}
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.28, ease: 'easeInOut' }}
-                        style={{ overflow: 'hidden' }}
-                      >
-                        <p className="px-6 pb-5 text-sm text-stone-500 leading-relaxed">{a}</p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              ))}
-            </div>
-          </FadeUp>
+                  )}
+                </AnimatePresence>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* ── Final CTA — background scrubs in from stone-50 → jade ── */}
-      <section
-        ref={ctaSectionRef}
-        className="px-6 py-20 lg:py-28 text-center relative overflow-hidden"
-        style={{ backgroundColor: '#fafaf9' }}
-      >
-        <div aria-hidden="true" className="absolute -left-32 -bottom-32 w-[480px] h-[480px] rounded-full bg-white/[0.05] pointer-events-none" />
-        <div className="cta-content max-w-4xl mx-auto relative">
-          <SplitHeading className="font-display font-normal text-4xl sm:text-5xl lg:text-6xl text-white mb-6">
-            Bring your whole group together.
-          </SplitHeading>
-          <motion.button
-            onClick={() => goToSignup('bottom')}
-            disabled={leaving}
-            whileHover={{ scale: 1.03, transition: { type: 'spring', stiffness: 400, damping: 25 } }}
-            whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-jade-700 font-semibold uppercase tracking-[0.08em] text-sm rounded-md hover:bg-jade-50 transition-colors shadow-lg disabled:opacity-60 disabled:cursor-not-allowed"
-          >
-            Sign up for free <ArrowRight size={18} weight="bold" />
-          </motion.button>
-        </div>
-      </section>
-
-      {/* ── Contact ───────────────────────────────────── */}
-      <section id="contact" className="px-6 py-20 bg-stone-50 text-center">
-        <div className="max-w-lg mx-auto">
-          <FadeUp>
-            <div className="w-12 h-12 rounded-2xl bg-jade/10 flex items-center justify-center mx-auto mb-5">
-              <EnvelopeSimple size={24} weight="fill" className="text-jade" />
-            </div>
-          </FadeUp>
-          <SplitHeading className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-3">
-            Have questions?
-          </SplitHeading>
-          <FadeUp delay={0.2}>
-            <p className="text-stone-500 text-sm leading-relaxed mb-6">
-              Whether you’re a pastor, a group leader or just curious, send me a note and I’ll get back to you.
-            </p>
-            <motion.a
-              href="mailto:hello@coveyspace.com"
-              whileHover={{ scale: 1.03, transition: { type: 'spring', stiffness: 400, damping: 25 } }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-2 px-6 py-3 bg-jade-700 hover:bg-stone-800 text-white font-semibold uppercase tracking-[0.08em] text-sm rounded-md transition-colors"
-            >
-              <EnvelopeSimple size={16} weight="bold" />
-              hello@coveyspace.com
-            </motion.a>
-          </FadeUp>
+      {/* ── Final call to action: the page ends here, then the footer ── */}
+      <section className="px-6 py-20 lg:py-24 text-center bg-jade-700 relative overflow-hidden">
+        <div aria-hidden="true" className="absolute -left-32 -bottom-32 w-[480px] h-[480px] rounded-full bg-white/[0.06] pointer-events-none" />
+        <div className="max-w-4xl mx-auto relative">
+          <h2 className="font-display font-normal text-4xl sm:text-5xl lg:text-6xl text-white mb-8">Bring your whole group together.</h2>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <a href={START_URL} onClick={() => trackSignupClick('bottom')} className={`${BTN} bg-white text-jade-700 hover:bg-jade-50 shadow-lg`}>
+              Start a group <ArrowRight size={18} weight="bold" aria-hidden="true" />
+            </a>
+            <a href={JOIN_URL} onClick={() => trackSignupClick('join')} className={`${BTN} border border-white/60 text-white hover:bg-white/10`}>
+              Join with an invite code
+            </a>
+          </div>
         </div>
       </section>
 
