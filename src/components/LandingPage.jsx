@@ -601,7 +601,7 @@ export default function LandingPage() {
             A week in your group.
           </SplitHeading>
           <FadeUp delay={0.3}>
-            <p className="text-stone-500 text-base max-w-xl mx-auto">Follow one group, Thursday Night Group, from Sunday’s questions to Saturday’s service project.</p>
+            <p className="text-stone-500 text-base max-w-xl mx-auto">Spend a week with the Thursday Night Group, from Sunday’s discussion questions to Saturday’s service project.</p>
           </FadeUp>
         </div>
 
