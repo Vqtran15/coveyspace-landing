@@ -9,6 +9,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
+import { Link } from 'react-router-dom'
 import Nav from './Nav.jsx'
 import { trackSignupClick } from '../lib/analytics'
 import Footer from './Footer.jsx'
@@ -19,86 +20,20 @@ gsap.registerPlugin(ScrollTrigger, SplitText)
 const SIGNUP_URL = 'https://app.coveyspace.com/login?tab=signup'
 const EASE_SPRING = [0.25, 0.46, 0.45, 0.94]
 
-// ── Feature overview grid ─────────────────────────────
-const FEATURES = [
-  {
-    Icon: ForkKnife,
-    title: 'Meal Signups',
-    description: 'Automatically rotate dinner ideas, week after week. No more figuring out what to eat or managing a Google Sheet signup.',
-    color: 'bg-jade/10 text-jade',
-  },
-  {
-    Icon: CalendarCheck,
-    title: 'Service Schedules',
-    description: "Organize who's serving and when. Members sign up directly in the app with no spreadsheets required.",
-    color: 'bg-lagoon/10 text-lagoon-600',
-  },
-  {
-    Icon: CalendarStar,
-    title: 'Events',
-    description: "Create one-off gatherings and let members RSVP in one tap: going, maybe, or can't go. See who's coming at a glance from the home screen.",
-    color: 'bg-sunrise/10 text-sunrise',
-  },
-  {
-    Icon: ChatCircleDots,
-    title: 'Group Chat',
-    description: 'A main group chat for everyone, plus direct messages and smaller threads. Share photos and videos, and run a quick poll. No more juggling group texts, GroupMe, or WhatsApp.',
-    color: 'bg-sage/20 text-sage-700',
-  },
-  {
-    Icon: HandsPraying,
-    title: 'Prayer Requests',
-    description: "Prayer requests get their own dedicated space, never buried in a chat thread. Perfect for Bible study groups and house churches who want to pray for one another consistently.",
-    color: 'bg-sunrise/10 text-sunrise',
-  },
-  {
-    Icon: Cake,
-    title: 'Birthdays',
-    description: "Add birthdays for your group members and get reminded 30 days before, so no one slips through the cracks.",
-    color: 'bg-coral/10 text-coral',
-  },
-  {
-    Icon: BookBookmark,
-    title: 'Discussion Guide',
-    description: "Link your church's weekly guide so every member can open it in one tap from the home screen. Perfect for Bible study groups.",
-    color: 'bg-sunrise/10 text-sunrise',
-  },
-  {
-    Icon: BookOpenText,
-    title: 'Bible',
-    description: 'Read the Bible right in the app. Pick up where you left off, search any passage, and save the ones your group is studying for quick access.',
-    color: 'bg-ember/10 text-ember',
-  },
-  {
-    Icon: Books,
-    title: 'Library',
-    description: 'A shared shelf for the files and notes your group keeps coming back to, like a study PDF or a list of host addresses. Share any of them to chat in a tap.',
-    color: 'bg-ember/10 text-ember',
-  },
-  {
-    Icon: HandCoins,
-    title: 'Monthly Giving',
-    description: "Link your church's giving or tithing page so members can donate in one tap, right from the home screen.",
-    color: 'bg-lagoon/10 text-lagoon-700',
-  },
-  {
-    Icon: Megaphone,
-    title: 'Church Announcements',
-    description: "Churches link their groups with one code, then send announcements to every member at once, or just to group leaders. Members see an unread dot so nothing gets missed.",
-    color: 'bg-ember/10 text-ember',
-  },
-  {
-    Icon: ArrowsClockwise,
-    title: 'Works with Planning Center',
-    description: 'Churches can connect Planning Center to invite people straight from their People list, or bring in a whole Planning Center group in one step.',
-    color: 'bg-lagoon/10 text-lagoon-600',
-  },
-  {
-    Icon: UsersThree,
-    title: 'Multi-Group',
-    description: "Belong to more than one group, like a men's group and a couples group. Switch your active group in Settings and the whole app follows.",
-    color: 'bg-stone-100 text-stone-500',
-  },
+// ── Also included (after the tour; the tour covers the main features with screenshots) ──
+const EXTRAS = [
+  { Icon: CalendarStar, title: 'Events',          desc: "One-off gatherings with one-tap RSVP: going, maybe, or can't go." },
+  { Icon: BookOpenText, title: 'Bible',           desc: 'Read in the app, search any passage, and keep the ones you’re studying close.' },
+  { Icon: Books,        title: 'Library',         desc: 'A shared shelf for study PDFs, notes and anything the group keeps coming back to.' },
+  { Icon: HandCoins,    title: 'Giving link',     desc: 'Your church’s giving page, one tap from the home screen.' },
+  { Icon: UsersThree,   title: 'More than one group', desc: 'In a men’s group and a couples group? Switch between them anytime.' },
+  { Icon: ShieldCheck,  title: 'Admin controls',  desc: 'Invite with a code, manage members, and turn off anything you don’t use.' },
+]
+
+// ── For churches (a short band; the full story is on /churches) ──
+const CHURCH_POINTS = [
+  { Icon: Megaphone,       text: 'Link every group with one code and send announcements to all of them, or just to leaders' },
+  { Icon: ArrowsClockwise, text: 'Works with Planning Center: invite people and bring in whole groups' },
 ]
 
 // ── Feature deep-dive tour (with screenshots) ──────────
@@ -127,8 +62,8 @@ const FEATURE_TOUR = [
     color: 'bg-sage/20 text-sage-700',
     screenshot: '/screenshots/group-chat.jpg',
     alt: 'Group chat screen',
-    shortDesc: 'A main group chat for everyone, plus DMs and smaller group threads. React, reply, and edit messages. Enable push notifications in Settings.',
-    description: "A Main Group Chat is set up by default with every member included. You can also direct message any member or start a smaller group chat for specific people. Double-tap someone's message to react, copy, or reply. Double-tap your own to edit it. Turn on push notifications in Settings so you never miss a message.",
+    shortDesc: 'A main group chat for everyone, plus DMs and smaller threads. Share photos and videos, run a quick poll, and get a notification for every message.',
+    description: "A Main Group Chat is set up by default with every member included. You can also direct message any member or start a smaller group chat for specific people. Double-tap someone's message to react, copy, or reply. Double-tap your own to edit it. Share photos and videos, or run a quick poll to pick a date. Turn on push notifications in Settings so you never miss a message.",
   },
   {
     Icon: HandsPraying,
@@ -157,33 +92,6 @@ const FEATURE_TOUR = [
     shortDesc: "Link your church's weekly guide so every member can open it in one tap from the home screen.",
     description: "A discussion guide section lives right on the home screen. If your church provides a weekly guide or your group creates its own, your admin can link it so every member can open it in one tap.",
   },
-  {
-    Icon: HandCoins,
-    title: 'Monthly Giving',
-    color: 'bg-lagoon/10 text-lagoon-700',
-    screenshot: '/screenshots/monthly-giving.jpg',
-    alt: 'Monthly giving card on home screen',
-    shortDesc: "Link your church's giving page so members can donate in one tap from the home screen.",
-    description: "Add a giving link so every member can support your church in one tap. Admins can paste any giving or tithing page URL and it shows up as a card on the home screen. No more hunting for links in a group chat.",
-  },
-  {
-    Icon: ShieldCheck,
-    title: 'Admin Controls',
-    color: 'bg-lagoon/10 text-lagoon-600',
-    screenshot: '/screenshots/admin.jpg',
-    alt: 'Admin settings screen',
-    shortDesc: 'Manage members, invite codes, and feature toggles. All from one dedicated admin panel.',
-    description: "Your group's invite code lives in Admin Settings. That's how new members join securely. Remove users, promote members to admin, and toggle features on or off from one panel.",
-  },
-  {
-    Icon: DeviceMobile,
-    title: 'Works like a native app',
-    color: 'bg-stone-100 text-stone-600',
-    screenshot: '/screenshots/add-to-home-2.jpg',
-    alt: 'Add to home screen prompt',
-    shortDesc: 'Add Coveyspace to your home screen and it behaves just like a downloaded app, with no App Store required.',
-    description: "No app store required. Coveyspace works in any browser, and when you add it to your home screen it looks and feels just like a native app, complete with push notifications. It works great on desktop too. A dedicated iOS and Android app is on the roadmap.",
-  },
 ]
 
 // ── How it works ──────────────────────────────────────
@@ -208,7 +116,7 @@ const DIFF_CARDS = [
   {
     label: 'Built for coordination',
     title: 'More than a group chat, organized for how small groups run',
-    desc: 'Coveyspace adds structured meal signups, service schedules, prayer tracking, birthday reminders, and a giving link. All organized the way a small group actually functions week to week.',
+    desc: 'A group chat is great for talking. Coveyspace gives everything else a home: who’s bringing what, who’s serving, and who needs prayer, organized the way a small group runs week to week.',
   },
 ]
 
@@ -237,14 +145,12 @@ const ANDROID_STEPS = [
 // ── FAQ ───────────────────────────────────────────────
 const FAQS = [
   { q: 'Is Coveyspace free?', a: 'Yes. Coveyspace is free for small groups and the churches they belong to. There’s no subscription, and you don’t need a credit card to sign up.' },
-  { q: 'Do I need to download an app?', a: 'No app store required. Coveyspace runs in your browser and can be added to your home screen in seconds for a full native app experience on iPhone, iPad, and Android.' },
   { q: "Is my group's data private?",   a: 'Yes. Your messages, prayer requests, birthdays, and all other content are visible only to members of your group. We never sell your data or share it with advertisers.' },
   { q: 'How many people can be in a group?', a: 'There is no hard limit. Coveyspace works well for small groups of 5–6 people and scales comfortably to larger groups of 30 or more.' },
   { q: "Can we turn off features we don't use?", a: "Yes. Admins can toggle any feature on or off from the Admin Settings panel. Don't need prayer requests or service schedules? Turn them off and keep your group's space simple." },
-  { q: 'What devices does it work on?', a: 'Coveyspace works on any device with a modern browser: iPhone, Android, iPad, Mac, and PC. Install it to your home screen for the best mobile experience.' },
-  { q: 'Can a church manage multiple small groups in Coveyspace?', a: "Yes. Church admins can link multiple community groups under one church account and send rich-text broadcasts, either to all members across every group or to group leaders only. Each group still keeps its own private chat, meals, and prayer space. Members can also belong to more than one group (a men's group and a couples group, for example) and switch their active group in Settings at any time." },
-  { q: 'How is Coveyspace different from Planning Center or Church Center?', a: "Planning Center is church management software for a whole congregation: people, giving, check-ins and volunteer scheduling, with Church Center as its app for members. It's great at getting people into a group. Coveyspace is built for what the group does together after that: 8–20 people who meet regularly, share meals, and pray for one another. The two work side by side, and any group leader can start for free in minutes." },
-  { q: 'Does Coveyspace work with Planning Center?', a: "Yes. A church admin can connect Planning Center from Church Settings, then search their People list and send someone an invite to a group, or import a whole Planning Center group in one step. If you'd like, new Coveyspace members can also be added to a Planning Center group automatically." },
+  { q: 'What devices does it work on?', a: 'Any phone, tablet or computer with a modern browser: iPhone, Android, iPad, Mac and PC. There’s nothing to download from an app store, and you can add it to your home screen so it opens like an app.' },
+  { q: 'Can a church manage multiple small groups in Coveyspace?', a: "Yes. A church links its groups with one Church Code, sends announcements to every group or just to leaders, and can connect Planning Center to invite people and bring in whole groups. Each group keeps its own private chat, meals and prayer requests. There's more on the For churches page." },
+  { q: 'How is Coveyspace different from Planning Center or Church Center?', a: "Planning Center is church management software for a whole congregation: people, giving, check-ins and volunteer scheduling, with Church Center as its app for members. It's great at getting people into a group. Coveyspace is built for what the group does together after that: sharing meals, praying for one another and staying in touch during the week. The two work side by side." },
   { q: 'How is this different from Flocknote or a group text?', a: "Flocknote is an outbound communication tool, great for email and text blasts to people who may not open an app. A group text works for quick messages. Coveyspace is a two-way community space where members post prayer requests, claim meal spots, sign up to serve, track birthdays, and message one another. It replaces the group text, the Google Sheet signup, and the prayer request chain, organized specifically for how a small group functions week to week." },
 ]
 
@@ -308,8 +214,6 @@ export default function LandingPage() {
   // Refs for GSAP targets
   const heroPhoneRef     = useRef(null)
   const heroSectionRef   = useRef(null)
-  const hScrollSection   = useRef(null)
-  const hScrollTrack     = useRef(null)
   const tourSectionRef   = useRef(null)
   const featureRefs      = useRef([])
   const phoneImgRefs     = useRef([])
@@ -358,44 +262,6 @@ export default function LandingPage() {
           },
         })
       }
-
-      // ─ Horizontal feature panels (desktop only) ─────────
-      mm.add('(min-width: 1024px)', () => {
-        if (!hScrollSection.current || !hScrollTrack.current) return
-
-        const totalWidth = hScrollTrack.current.scrollWidth
-        const viewW = window.innerWidth
-
-        const hScrollST = gsap.to(hScrollTrack.current, {
-          x: -(totalWidth - viewW + 64),
-          ease: 'none',
-          scrollTrigger: {
-            id: 'hScroll',
-            trigger: hScrollSection.current,
-            pin: true,
-            scrub: 1,
-            end: () => '+=' + (totalWidth - viewW + 64),
-            invalidateOnRefresh: true,
-          },
-        })
-
-        // Cards fade + scale in as they enter the viewport during horizontal scroll
-        const cards = hScrollTrack.current.querySelectorAll('.h-card')
-        cards.forEach((card) => {
-          gsap.from(card, {
-            opacity: 0,
-            scale: 0.88,
-            duration: 0.4,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: card,
-              containerAnimation: hScrollST,
-              start: 'left 90%',
-              toggleActions: 'play none none reverse',
-            },
-          })
-        })
-      })
 
       // ─ How it works: step counters animate in ──────────
       if (stepsRef.current) {
@@ -736,118 +602,14 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ── Features — horizontal scroll (desktop) / grid (mobile) ── */}
-      <section id="features">
-        {/* Mobile heading (hidden on desktop — desktop gets it inside the pin area) */}
-        <div className="lg:hidden px-6 pt-14 pb-10 bg-white text-center">
-          <SplitHeading className="font-extrabold text-3xl sm:text-4xl text-stone-800">
+      {/* ── App Tour ─────────────────────────────────── */}
+      <section id="features" className="bg-white scroll-mt-16">
+        <div className="px-6 pt-14 pb-8 text-center">
+          <SplitHeading className="font-extrabold text-3xl sm:text-4xl text-stone-800 mb-2">
             Everything your group needs.
           </SplitHeading>
-        </div>
-
-        {/* Desktop: heading + horizontal scroll pinned together */}
-        <div
-          ref={hScrollSection}
-          className="hidden lg:flex lg:flex-col lg:justify-center bg-white overflow-hidden"
-          style={{ minHeight: '100vh' }}
-        >
-          {/* Heading inside the pin area so it stays visible while cards scroll */}
-          <div className="px-6 pb-8 text-center">
-            <SplitHeading className="font-extrabold text-3xl sm:text-4xl text-stone-800">
-              Everything your group needs.
-            </SplitHeading>
-          </div>
-
-          <div
-            ref={hScrollTrack}
-            className="flex gap-6 px-16 pb-8 items-stretch"
-            style={{ width: 'max-content' }}
-          >
-            {FEATURES.map(({ Icon, title, description, color }) => (
-              <motion.div
-                key={title}
-                className="h-card w-72 rounded-2xl border border-stone-100 p-7 shadow-sm bg-white shrink-0 flex flex-col"
-                whileHover={{ rotateX: -4, rotateY: 6, y: -10, scale: 1.04, boxShadow: '0 24px 48px -8px rgba(0,0,0,0.14)', transition: { type: 'spring', stiffness: 280, damping: 18 } }}
-                style={{ transformPerspective: 900 }}
-              >
-                <div className={`w-11 h-11 rounded-xl flex items-center justify-center mb-4 ${color}`}>
-                  <Icon size={22} weight="fill" />
-                </div>
-                <h3 className="font-semibold text-stone-800 mb-1.5">{title}</h3>
-                <p className="text-stone-500 text-sm leading-relaxed">{description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-
-        {/* Mobile: vertical grid */}
-        <div className="lg:hidden px-6 pb-20 bg-white">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {FEATURES.map(({ Icon, title, description, color }, i) => (
-              <motion.div
-                key={title}
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: i * 0.07 }}
-                whileHover={{ rotateX: -4, rotateY: 6, y: -10, scale: 1.04, boxShadow: '0 24px 48px -8px rgba(0,0,0,0.14)', transition: { type: 'spring', stiffness: 280, damping: 18 } }}
-                style={{ transformPerspective: 900 }}
-                className="rounded-2xl border border-stone-100 p-6 shadow-sm bg-white"
-              >
-                <div className={`w-11 h-11 rounded-xl flex items-center justify-center mb-4 ${color}`}>
-                  <Icon size={22} weight="fill" />
-                </div>
-                <h3 className="font-semibold text-stone-800 mb-1.5">{title}</h3>
-                <p className="text-stone-500 text-sm leading-relaxed">{description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── How it works ─────────────────────────────── */}
-      <section className="px-6 py-20 bg-stone-50">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-14">
-            <SplitHeading className="font-extrabold text-3xl sm:text-4xl text-stone-800 mb-3">
-              Up and running in minutes.
-            </SplitHeading>
-          </div>
-
-          <div ref={stepsRef} className="relative grid grid-cols-1 md:grid-cols-3 gap-10">
-            {/* Connector line — spans circle center to circle center across all 3 columns */}
-            <div
-              ref={connectorRef}
-              className="hidden md:block absolute border-t-2 border-dashed border-ember/50 pointer-events-none"
-              style={{ top: '20px', left: 'calc(100% / 6)', right: 'calc(100% / 6)' }}
-            />
-
-            {STEPS.map(({ step, title, desc }, i) => (
-              <div key={step} className="flex flex-col items-center text-center">
-                <div
-                  ref={el => { stepNumRefs.current[i] = el }}
-                  className="w-10 h-10 rounded-full bg-jade text-white font-bold text-lg flex items-center justify-center mb-4 shrink-0 relative z-10"
-                >
-                  {step}
-                </div>
-                <FadeUp delay={i * 0.1}>
-                  <h3 className="font-semibold text-stone-800 text-lg mb-2">{title}</h3>
-                  <p className="text-stone-500 text-sm leading-relaxed">{desc}</p>
-                </FadeUp>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── App Tour ─────────────────────────────────── */}
-      <section id="tour" className="bg-white">
-        <div className="border-t border-stone-100 px-6 pt-14 pb-8 text-center">
-          <SplitHeading className="font-extrabold text-3xl sm:text-4xl text-stone-800 mb-2">
-            Everything inside Coveyspace.
-          </SplitHeading>
           <FadeUp delay={0.3} className="lg:hidden">
-            <p className="text-stone-500 text-base">One platform for every part of your community group.</p>
+            <p className="text-stone-500 text-base">Swipe through what your group does together each week.</p>
           </FadeUp>
         </div>
 
@@ -936,6 +698,78 @@ export default function LandingPage() {
               </div>
 
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Also included + for churches ─────────────── */}
+      <section aria-labelledby="extras" className="px-6 pt-6 pb-20 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <h2 id="extras" className="font-bold text-xl text-stone-800 mb-5 text-center">Also included</h2>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
+            {EXTRAS.map(({ Icon, title, desc }) => (
+              <li key={title} className="flex gap-3.5">
+                <span className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-jade-50 text-jade-700">
+                  <Icon size={20} weight="fill" aria-hidden="true" />
+                </span>
+                <span>
+                  <span className="block font-semibold text-stone-800">{title}</span>
+                  <span className="block text-sm text-stone-500 leading-relaxed">{desc}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-12 rounded-2xl bg-jade-50 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-10">
+            <div className="flex-1">
+              <h2 className="font-bold text-xl text-stone-800 mb-3">Leading groups across a whole church?</h2>
+              <ul className="space-y-2">
+                {CHURCH_POINTS.map(({ Icon, text }) => (
+                  <li key={text} className="flex gap-2.5 text-stone-700">
+                    <Icon size={20} weight="duotone" className="text-jade-700 shrink-0 mt-0.5" aria-hidden="true" />
+                    {text}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Link to="/churches" className="inline-flex items-center justify-center gap-2 self-start lg:self-center px-5 py-3 rounded-xl bg-white border border-stone-200 font-semibold text-stone-800 hover:border-stone-300 transition-colors">
+              Coveyspace for churches <ArrowRight size={16} weight="bold" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ── How it works ─────────────────────────────── */}
+      <section className="px-6 py-20 bg-stone-50">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-14">
+            <SplitHeading className="font-extrabold text-3xl sm:text-4xl text-stone-800 mb-3">
+              Up and running in minutes.
+            </SplitHeading>
+          </div>
+
+          <div ref={stepsRef} className="relative grid grid-cols-1 md:grid-cols-3 gap-10">
+            {/* Connector line — spans circle center to circle center across all 3 columns */}
+            <div
+              ref={connectorRef}
+              className="hidden md:block absolute border-t-2 border-dashed border-ember/50 pointer-events-none"
+              style={{ top: '20px', left: 'calc(100% / 6)', right: 'calc(100% / 6)' }}
+            />
+
+            {STEPS.map(({ step, title, desc }, i) => (
+              <div key={step} className="flex flex-col items-center text-center">
+                <div
+                  ref={el => { stepNumRefs.current[i] = el }}
+                  className="w-10 h-10 rounded-full bg-jade text-white font-bold text-lg flex items-center justify-center mb-4 shrink-0 relative z-10"
+                >
+                  {step}
+                </div>
+                <FadeUp delay={i * 0.1}>
+                  <h3 className="font-semibold text-stone-800 text-lg mb-2">{title}</h3>
+                  <p className="text-stone-500 text-sm leading-relaxed">{desc}</p>
+                </FadeUp>
+              </div>
+            ))}
           </div>
         </div>
       </section>

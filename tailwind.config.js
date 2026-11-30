@@ -18,7 +18,11 @@ export default {
           700:     '#A85228',
         },
         lagoon: {
+          DEFAULT: '#C48A20',
           600: '#C48A20',
+        },
+        ember: {
+          DEFAULT: '#A85228',
         },
         sage: {
           20:  'rgba(161,204,166,0.2)',
