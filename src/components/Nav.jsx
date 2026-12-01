@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import PageLink from './PageLink.jsx'
 import { List, X } from '@phosphor-icons/react'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -11,12 +12,23 @@ const SECTIONS = [
   { href: '/#faq',          label: 'FAQ' },
 ]
 
-const textLink = 'px-3 py-2 text-sm font-semibold text-stone-600 hover:text-stone-900 transition-colors'
+// Section links: a pill that tints jade on hover, with an underline that grows from the middle, so they read
+// as links. The page you're on keeps the tint.
+const textLink = 'group relative inline-flex items-center rounded-full px-3.5 py-2 text-sm font-semibold transition-colors duration-200 hover:bg-jade-50 hover:text-jade-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade focus-visible:ring-offset-2'
+const idle = 'text-stone-700'
+const current = 'bg-jade-50 text-jade-700'
+const Underline = ({ on }) => (
+  <span
+    aria-hidden="true"
+    className={`pointer-events-none absolute left-3.5 right-3.5 bottom-1 h-0.5 rounded-full bg-jade origin-center transition-transform duration-200 ease-out motion-reduce:transition-none group-hover:scale-x-100 ${on ? 'scale-x-100' : 'scale-x-0'}`}
+  />
+)
 const btn = 'inline-flex items-center justify-center rounded-md text-xs uppercase tracking-[0.08em] font-semibold transition-colors'
 
 export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const onChurches = useLocation().pathname === '/churches'
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -55,9 +67,11 @@ export default function Nav() {
           {/* Desktop links */}
           <div className="hidden sm:flex items-center gap-1">
             {SECTIONS.map(s => (
-              <a key={s.href} href={s.href} className={`hidden lg:inline-flex ${textLink}`}>{s.label}</a>
+              <a key={s.href} href={s.href} className={`hidden lg:inline-flex ${textLink} ${idle}`}>{s.label}<Underline /></a>
             ))}
-            <PageLink to="/churches" className={textLink}>For churches</PageLink>
+            <PageLink to="/churches" aria-current={onChurches ? 'page' : undefined} className={`${textLink} ${onChurches ? current : idle}`}>
+              For churches<Underline on={onChurches} />
+            </PageLink>
             <a href={LOGIN_URL} className={`${btn} ml-2 px-4 py-2 border border-stone-200 text-stone-600 hover:bg-stone-50`}>
               Log in
             </a>
