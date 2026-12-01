@@ -7,9 +7,9 @@ import { trackSignupClick } from '../lib/analytics'
 import { LOGIN_URL, START_URL, JOIN_URL } from '../lib/links'
 
 // Sections of the home page. "/#…" works from any page: on the home page it just scrolls.
+// How it works isn't here: it's right after the tour, so people reach it by scrolling (the footer links it).
 const SECTIONS = [
-  { href: '/#how-it-works', label: 'How it works' },
-  { href: '/#faq',          label: 'FAQ' },
+  { href: '/#faq', label: 'FAQ' },
 ]
 
 // Section links: a pill that tints jade on hover, with an underline that grows from the middle, so they read
@@ -67,7 +67,7 @@ export default function Nav() {
           {/* Desktop links */}
           <div className="hidden sm:flex items-center gap-1">
             {SECTIONS.map(s => (
-              <a key={s.href} href={s.href} className={`hidden lg:inline-flex ${textLink} ${idle}`}>{s.label}<Underline /></a>
+              <a key={s.href} href={s.href} className={`hidden md:inline-flex ${textLink} ${idle}`}>{s.label}<Underline /></a>
             ))}
             <PageLink to="/churches" aria-current={onChurches ? 'page' : undefined} className={`${textLink} ${onChurches ? current : idle}`}>
               For churches<Underline on={onChurches} />
