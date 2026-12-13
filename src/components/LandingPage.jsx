@@ -39,13 +39,13 @@ const CHURCH_POINTS = [
 const FEATURE_TOUR = [
   {
     day: 'Sunday',
-    Icon: BookBookmark,
-    title: 'Discussion Guide',
-    color: 'bg-sunrise/10 text-sunrise',
-    screenshot: '/screenshots/guide.jpg',
-    alt: 'The group’s discussion note with this week’s reading, Luke 10:25–37, and three questions',
-    shortDesc: 'This week’s questions go up so everyone can read them before Thursday.',
-    description: 'After the sermon, this week’s reading and questions go up. Write them in the app, upload a PDF or link your church’s guide. Every member opens them in one tap, and past weeks stay there too.',
+    Icon: Cake,
+    title: 'Your Home Screen',
+    color: 'bg-coral/10 text-coral',
+    screenshot: '/screenshots/home-screen.jpg',
+    alt: 'The home screen: an announcement, the latest message, someone to pray for, Thursday’s meal, Saturday’s hike and a birthday',
+    shortDesc: 'The whole week on one screen: where you’re meeting, the meal, who to pray for and Grace’s birthday.',
+    description: 'Start the week with everything sorted. The home screen shows where you’re meeting Thursday, the next meal and who to pray for today. Upcoming events and birthdays are there too, so no one is forgotten.',
   },
   {
     day: 'Monday',
@@ -59,13 +59,13 @@ const FEATURE_TOUR = [
   },
   {
     day: 'Tuesday',
-    Icon: ForkKnife,
-    title: 'Meal Sign-ups',
-    color: 'bg-jade/10 text-jade',
-    screenshot: '/screenshots/meal-signup.jpg',
-    alt: 'Taco Night sign-ups for Thursday: tortillas and seasoned beef claimed, rice and beans still open',
-    shortDesc: 'Taco Night fills up with tortillas, beef and dessert, without a spreadsheet or a single reminder text.',
-    description: 'Thursday is Taco Night and the dishes are filling up. Set your meal list once and the app does the rest. Everyone claims a dish, the next meal comes up after you meet, and the list starts over when it runs out.',
+    Icon: BookBookmark,
+    title: 'Discussion Guide',
+    color: 'bg-sunrise/10 text-sunrise',
+    screenshot: '/screenshots/guide.jpg',
+    alt: 'The group’s discussion note with this week’s reading, Luke 10:25–37, and three questions',
+    shortDesc: 'This week’s questions go up so everyone can read them before Thursday.',
+    description: 'This week’s reading and questions go up, so everyone can read them before Thursday. Write them in the app, upload a PDF or link your church’s guide. Every member opens them in one tap, and past weeks stay there too.',
   },
   {
     day: 'Wednesday',
@@ -79,13 +79,13 @@ const FEATURE_TOUR = [
   },
   {
     day: 'Thursday',
-    Icon: Cake,
-    title: 'Your Home Screen',
-    color: 'bg-coral/10 text-coral',
-    screenshot: '/screenshots/home-screen.jpg',
-    alt: 'The home screen: an announcement, the latest message, someone to pray for, Thursday’s meal, Saturday’s hike and a birthday',
-    shortDesc: 'Everything for tonight is on one screen: where you’re meeting, the meal, who to pray for and Grace’s birthday.',
-    description: 'You walk in with everything sorted. The home screen shows where you’re meeting, tonight’s meal and who to pray for today. Upcoming events and birthdays are there too, so no one is forgotten.',
+    Icon: ForkKnife,
+    title: 'Meal Sign-ups',
+    color: 'bg-jade/10 text-jade',
+    screenshot: '/screenshots/meal-signup.jpg',
+    alt: 'Taco Night sign-ups: tortillas and seasoned beef claimed, rice and beans still open',
+    shortDesc: 'Taco Night fills up with tortillas, beef and dessert, without a spreadsheet or a single reminder text.',
+    description: 'Tonight is Taco Night, and the last few dishes are getting claimed. Set your meal list once and the app does the rest. Everyone claims a dish, the next meal comes up after you meet, and the list starts over when it runs out.',
   },
   {
     day: 'Saturday',
@@ -450,7 +450,7 @@ export default function LandingPage() {
       <section id="features" className="bg-white scroll-mt-20">
         <div className="px-6 pt-14 pb-8 text-center">
           <h2 className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-2">A week in your group.</h2>
-          <p className="text-stone-500 text-base max-w-xl mx-auto">Spend a week with the Thursday Night Group, from Sunday’s discussion questions to Saturday’s service project.</p>
+          <p className="text-stone-500 text-base max-w-xl mx-auto">Spend a week with the Thursday Night Group, from Sunday’s look at the week ahead to Saturday’s service project.</p>
         </div>
         <WeekTour />
       </section>
