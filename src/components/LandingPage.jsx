@@ -247,13 +247,13 @@ function TryDemo() {
   const open = () => trackEvent('demo_open_full')
 
   return (
-    <section id="demo" aria-labelledby="demo-title" className="px-6 pt-6 pb-20 bg-white scroll-mt-16">
+    <section id="demo" aria-labelledby="demo-title" className="px-6 pt-20 bg-white scroll-mt-16">
       <div className="max-w-5xl mx-auto rounded-3xl bg-jade-50 px-6 py-12 sm:px-10 flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
         <div className="flex-1 min-w-0 text-center lg:text-left">
           <p className="text-sm font-bold uppercase tracking-wider text-jade-700 mb-1.5">Try it yourself</p>
-          <h2 id="demo-title" className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-3">Join the Thursday Night Group for a minute.</h2>
+          <h2 id="demo-title" className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-3">Still deciding? Try it first.</h2>
           <p className="text-stone-600 leading-relaxed max-w-md mx-auto lg:mx-0">
-            This is the real app with a sample group. Claim a dish, pray for someone or send a message. What you do stays in
+            Spend a minute in the Thursday Night Group. It’s the real app with a sample group: claim a dish, pray for someone or send a message. What you do stays in
             your browser tab, and no one else sees it.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
@@ -426,8 +426,6 @@ export default function LandingPage() {
         <WeekTour />
       </section>
 
-      {/* ── Try it yourself: the live demo ───────────── */}
-      <TryDemo />
       {/* ── Also included + for churches ─────────────── */}
       <section aria-labelledby="extras" className="px-6 pt-6 pb-20 bg-white">
         <div className="max-w-5xl mx-auto">
@@ -544,6 +542,9 @@ export default function LandingPage() {
           </dl>
         </div>
       </section>
+
+      {/* ── Try it yourself: the live demo, near the end so the app isn't shown three times in a row ── */}
+      <TryDemo />
 
       {/* ── FAQ ───────────────────────────────────────── */}
       <section id="faq" className="px-6 pt-20 pb-24 bg-white scroll-mt-16">
