@@ -261,10 +261,10 @@ function TryDemo() {
       <div className="max-w-5xl mx-auto rounded-3xl bg-jade-50 px-6 py-12 sm:px-10 flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
         <div className="flex-1 min-w-0 text-center lg:text-left">
           <p className="text-sm font-bold uppercase tracking-wider text-jade-700 mb-1.5">Try it yourself</p>
-          <h2 id="demo-title" className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-3">Still deciding? Try it first.</h2>
+          <h2 id="demo-title" className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-3">Here’s a sneak peek.</h2>
           <p className="text-stone-600 leading-relaxed max-w-md mx-auto lg:mx-0">
-            Spend a minute in the Thursday Night Group. It’s the real app with a sample group: claim a dish, pray for someone or send a message. What you do stays in
-            your browser tab, and no one else sees it.
+            Spend a minute in the Thursday Night Group. Try Coveyspace and explore if it’s the right fit for your community. Sign up for your
+            weekly meal, send a message to the whole group, or create a prayer request.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
             <a href={DEMO_URL} target="_blank" rel="noopener" onClick={open} className={`${BTN} bg-jade-700 text-white hover:bg-stone-800 shadow-md`}>
@@ -298,11 +298,8 @@ function TryDemo() {
                       transition={{ duration: reduceMotion ? 0 : 0.3 }}
                       className="group absolute inset-0 flex items-center justify-center bg-stone-900/50 focus-visible:outline-none"
                     >
-                      <span className="flex flex-col items-center gap-2.5 mx-3 px-3 py-3.5 rounded-2xl bg-white shadow-xl transition-transform group-hover:scale-105 group-focus-visible:ring-4 group-focus-visible:ring-jade-700">
-                        <span className="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-jade-700 text-white font-semibold whitespace-nowrap">
-                          <HandTap size={20} weight="fill" aria-hidden="true" /> Tap here to try the demo
-                        </span>
-                        <span className="text-sm text-stone-600">It’s the real app. Tap around.</span>
+                      <span className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-jade-700 text-white font-semibold whitespace-nowrap shadow-xl ring-4 ring-white/90 transition-transform group-hover:scale-105 group-focus-visible:ring-jade-50">
+                        <HandTap size={20} weight="fill" aria-hidden="true" /> Tap here to try the demo
                       </span>
                     </motion.button>
                   )}
@@ -497,7 +494,7 @@ export default function LandingPage() {
       {/* ── How it works ─────────────────────────────── */}
       <section id="how-it-works" className="px-6 py-20 bg-stone-50 scroll-mt-16">
         <div className="max-w-4xl mx-auto">
-          <h2 className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-14 text-center">Up and running in minutes.</h2>
+          <h2 className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-14 text-center">Set up within a few minutes.</h2>
           <ol className="relative grid grid-cols-1 md:grid-cols-3 gap-10">
             {/* Dashed line from the first step's circle to the last */}
             <div
