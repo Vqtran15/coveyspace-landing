@@ -34,7 +34,8 @@ const CHURCH_POINTS = [
 ]
 
 // ── A week in your group: the tour, one demo group ("Thursday Night Group") day by day ──
-// Screenshots come from coveyspace-app e2e/fake-backend/tests/marketing-screenshots.mjs
+// Screenshots are of the demo (coveyspace-app's demo build, as Alex at 390×844, saved at 600 wide, the demo's
+// "This is a sample group" card hidden), so they match what visitors see when they try it
 const FEATURE_TOUR = [
   {
     day: 'Sunday',
@@ -42,7 +43,7 @@ const FEATURE_TOUR = [
     title: 'Discussion Guide',
     color: 'bg-sunrise/10 text-sunrise',
     screenshot: '/screenshots/guide.jpg',
-    alt: 'The Guide screen with this week’s reading, Luke 10:25–37, and three discussion questions',
+    alt: 'The group’s discussion note with this week’s reading, Luke 10:25–37, and three questions',
     shortDesc: 'This week’s questions go up so everyone can read them before Thursday.',
     description: 'After the sermon, this week’s reading and questions go up. Write them in the app, upload a PDF or link your church’s guide. Every member opens them in one tap, and past weeks stay there too.',
   },
