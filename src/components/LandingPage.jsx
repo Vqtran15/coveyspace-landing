@@ -1,16 +1,16 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { Helmet } from 'react-helmet-async'
 import {
   ForkKnife, CalendarCheck, CalendarStar, ChatCircleDots, HandsPraying,
   Cake, BookBookmark, HandCoins, ArrowRight, Plus, Megaphone, UsersThree,
-  ShieldCheck, DeviceMobile, BookOpenText, Books, ArrowsClockwise,
+  ShieldCheck, DeviceMobile, BookOpenText, Books, ArrowsClockwise, ArrowSquareOut,
 } from '@phosphor-icons/react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import PageLink from './PageLink.jsx'
 import Nav from './Nav.jsx'
 import Footer from './Footer.jsx'
-import { trackSignupClick } from '../lib/analytics'
-import { START_URL, JOIN_URL } from '../lib/links'
+import { trackSignupClick, trackEvent } from '../lib/analytics'
+import { START_URL, JOIN_URL, DEMO_URL } from '../lib/links'
 
 // The home page. Motion is kept to one moment, the hero; everything below it is simply there.
 
@@ -229,6 +229,71 @@ function WeekTour() {
   )
 }
 
+// ── Try it yourself: the live demo (demo.coveyspace.com) in a phone frame ──
+// The demo allows framing only by coveyspace.com (coveyspace-app vercel.json), so it shows on the live
+// site, not on localhost or a preview URL. It's drawn at a real phone's size (390×844) and scaled to
+// the frame. On a phone, a working phone inside the page is cramped and fights the page's scrolling,
+// so phones get a picture of it and a button that opens the demo full screen.
+const DEMO_W = 390, DEMO_H = 844, DEMO_SCALE = 0.78
+function TryDemo() {
+  const [wide, setWide] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 640px)')
+    const on = () => setWide(mq.matches)
+    on()
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
+  const open = () => trackEvent('demo_open_full')
+
+  return (
+    <section id="demo" aria-labelledby="demo-title" className="px-6 pt-6 pb-20 bg-white scroll-mt-16">
+      <div className="max-w-5xl mx-auto rounded-3xl bg-jade-50 px-6 py-12 sm:px-10 flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
+        <div className="flex-1 min-w-0 text-center lg:text-left">
+          <p className="text-sm font-bold uppercase tracking-wider text-jade-700 mb-1.5">Try it yourself</p>
+          <h2 id="demo-title" className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-3">Join the Thursday Night Group for a minute.</h2>
+          <p className="text-stone-600 leading-relaxed max-w-md mx-auto lg:mx-0">
+            This is the real app with a sample group. Claim a dish, pray for someone or send a message. What you do stays in
+            your browser tab, and no one else sees it.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+            <a href={DEMO_URL} target="_blank" rel="noopener" onClick={open} className={`${BTN} bg-jade-700 text-white hover:bg-stone-800 shadow-md`}>
+              {wide ? 'Open full screen' : 'Try the demo'} <ArrowSquareOut size={18} weight="bold" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        <div className="shrink-0">
+          <div className="p-2.5 bg-stone-800 rounded-[2rem] shadow-2xl">
+            <div className="relative rounded-[1.5rem] overflow-hidden bg-white" style={wide ? { width: DEMO_W * DEMO_SCALE, height: DEMO_H * DEMO_SCALE } : { width: 240, height: 380 }}>
+              {wide ? (
+                <iframe
+                  src={DEMO_URL}
+                  title="Coveyspace demo: the Thursday Night Group"
+                  loading="lazy"
+                  width={DEMO_W}
+                  height={DEMO_H}
+                  className="absolute top-0 left-0 border-0 origin-top-left"
+                  style={{ width: DEMO_W, height: DEMO_H, transform: `scale(${DEMO_SCALE})` }}
+                />
+              ) : (
+                <a href={DEMO_URL} target="_blank" rel="noopener" onClick={open} className="block w-full h-full" aria-label="Open the demo full screen">
+                  <img src="/screenshots/meal-signup.jpg" alt="" width="600" height="1298" loading="lazy" className="w-full h-full object-cover object-top" />
+                  <span className="absolute inset-x-0 bottom-0 pt-16 pb-5 flex justify-center bg-gradient-to-t from-white via-white/90 to-transparent">
+                    <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-jade-700 text-white text-sm font-semibold shadow-md">
+                      Tap to try it <ArrowSquareOut size={16} weight="bold" aria-hidden="true" />
+                    </span>
+                  </span>
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export default function LandingPage() {
   const [openFaq, setOpenFaq] = useState(null)
   const reduceMotion = useReducedMotion()
@@ -320,6 +385,9 @@ export default function LandingPage() {
                   Join with an invite code
                 </a>
               </div>
+              <a href="#demo" className="inline-flex items-center gap-1.5 min-h-11 -my-2 font-semibold text-jade-700 hover:text-stone-900">
+                Or try the demo first <ArrowRight size={16} weight="bold" aria-hidden="true" />
+              </a>
               <p className="text-sm text-stone-600 max-w-md">
                 Made by a small group meal coordinator in Portland, OR
               </p>
@@ -358,6 +426,8 @@ export default function LandingPage() {
         <WeekTour />
       </section>
 
+      {/* ── Try it yourself: the live demo ───────────── */}
+      <TryDemo />
       {/* ── Also included + for churches ─────────────── */}
       <section aria-labelledby="extras" className="px-6 pt-6 pb-20 bg-white">
         <div className="max-w-5xl mx-auto">
