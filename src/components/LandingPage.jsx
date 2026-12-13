@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async'
 import {
   ForkKnife, CalendarCheck, CalendarStar, ChatCircleDots, HandsPraying,
   Cake, BookBookmark, HandCoins, ArrowRight, Plus, Megaphone, UsersThree,
-  ShieldCheck, DeviceMobile, BookOpenText, Books, ArrowsClockwise, ArrowSquareOut,
+  ShieldCheck, DeviceMobile, BookOpenText, Books, ArrowsClockwise, ArrowSquareOut, HandTap,
 } from '@phosphor-icons/react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import PageLink from './PageLink.jsx'
@@ -245,6 +245,16 @@ function TryDemo() {
     return () => mq.removeEventListener('change', on)
   }, [])
   const open = () => trackEvent('demo_open_full')
+  // The live demo sits under a "Tap here to try the demo" cover until it's pressed, so it reads as
+  // something to use, not another screenshot. The demo loads underneath, so it's ready at once.
+  const [started, setStarted] = useState(false)
+  const frame = useRef(null)
+  const reduceMotion = useReducedMotion()
+  const start = () => {
+    setStarted(true)
+    trackEvent('demo_start_inline')
+    frame.current?.focus()
+  }
 
   return (
     <section id="demo" aria-labelledby="demo-title" className="px-6 pt-20 bg-white scroll-mt-16">
@@ -266,8 +276,11 @@ function TryDemo() {
         <div className="shrink-0">
           <div className="p-2.5 bg-stone-800 rounded-[2rem] shadow-2xl">
             <div className="relative rounded-[1.5rem] overflow-hidden bg-white" style={wide ? { width: DEMO_W * DEMO_SCALE, height: DEMO_H * DEMO_SCALE } : { width: 240, height: 380 }}>
-              {wide ? (
+              {wide ? (<>
                 <iframe
+                  ref={frame}
+                  tabIndex={started ? 0 : -1}
+                  aria-hidden={!started}
                   src={DEMO_URL}
                   title="Coveyspace demo: the Thursday Night Group"
                   loading="lazy"
@@ -276,12 +289,30 @@ function TryDemo() {
                   className="absolute top-0 left-0 border-0 origin-top-left"
                   style={{ width: DEMO_W, height: DEMO_H, transform: `scale(${DEMO_SCALE})` }}
                 />
-              ) : (
+                <AnimatePresence>
+                  {!started && (
+                    <motion.button
+                      type="button"
+                      onClick={start}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: reduceMotion ? 0 : 0.3 }}
+                      className="group absolute inset-0 flex items-center justify-center bg-stone-900/50 focus-visible:outline-none"
+                    >
+                      <span className="flex flex-col items-center gap-2.5 mx-3 px-3 py-3.5 rounded-2xl bg-white shadow-xl transition-transform group-hover:scale-105 group-focus-visible:ring-4 group-focus-visible:ring-jade-700">
+                        <span className="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-jade-700 text-white font-semibold whitespace-nowrap">
+                          <HandTap size={20} weight="fill" aria-hidden="true" /> Tap here to try the demo
+                        </span>
+                        <span className="text-sm text-stone-600">It’s the real app. Tap around.</span>
+                      </span>
+                    </motion.button>
+                  )}
+                </AnimatePresence>
+              </>) : (
                 <a href={DEMO_URL} target="_blank" rel="noopener" onClick={open} className="block w-full h-full" aria-label="Open the demo full screen">
                   <img src="/screenshots/meal-signup.jpg" alt="" width="600" height="1298" loading="lazy" className="w-full h-full object-cover object-top" />
                   <span className="absolute inset-x-0 bottom-0 pt-16 pb-5 flex justify-center bg-gradient-to-t from-white via-white/90 to-transparent">
                     <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-jade-700 text-white text-sm font-semibold shadow-md">
-                      Tap to try it <ArrowSquareOut size={16} weight="bold" aria-hidden="true" />
+                      Tap here to try the demo <ArrowSquareOut size={16} weight="bold" aria-hidden="true" />
                     </span>
                   </span>
                 </a>
