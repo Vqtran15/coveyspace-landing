@@ -20,11 +20,10 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-3 md:justify-self-end">
-          <a href="/#how-it-works" className={link}>How it works</a>
+          <a href="/#demo" className={link}>Try the demo</a>
           <a href="/#faq" className={link}>FAQ</a>
           <PageLink to="/churches" className={link}>For churches</PageLink>
           <a href="/#about" className={link}>Our story</a>
-          <a href="/#install" className={link}>Install the app</a>
           <Link to="/privacy" className={link}>Privacy policy</Link>
         </nav>
       </div>

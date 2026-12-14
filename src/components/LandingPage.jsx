@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async'
 import {
   ForkKnife, CalendarCheck, CalendarStar, ChatCircleDots, HandsPraying,
   Cake, BookBookmark, HandCoins, ArrowRight, Plus, Megaphone, UsersThree,
-  ShieldCheck, DeviceMobile, BookOpenText, Books, ArrowsClockwise, ArrowSquareOut, HandTap,
+  ShieldCheck, BookOpenText, Books, ArrowsClockwise, ArrowSquareOut, HandTap,
 } from '@phosphor-icons/react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import PageLink from './PageLink.jsx'
@@ -18,13 +18,14 @@ const EASE_SPRING = [0.25, 0.46, 0.45, 0.94]
 const BTN = 'inline-flex items-center justify-center gap-2 min-h-11 px-6 py-3 rounded-md text-sm font-semibold uppercase tracking-[0.08em] transition-colors'
 
 // ── Also included (after the tour; the tour covers the main features with screenshots) ──
+// Two columns even on phones, so the descriptions are kept short
 const EXTRAS = [
-  { Icon: CalendarStar, title: 'Events',          desc: "One-off gatherings with one-tap RSVPs: going, maybe or can’t go." },
-  { Icon: BookOpenText, title: 'Bible',           desc: 'Read in the app, search any passage and save the ones you’re studying.' },
-  { Icon: Books,        title: 'Library',         desc: 'A shared shelf for study PDFs, notes and anything the group keeps coming back to.' },
-  { Icon: HandCoins,    title: 'Giving link',     desc: 'Your church’s giving page, one tap from the home screen.' },
-  { Icon: UsersThree,   title: 'More than one group', desc: 'In a men’s group and a couples group? Switch between them anytime.' },
-  { Icon: ShieldCheck,  title: 'Admin controls',  desc: 'Invite with a code, manage members and turn off anything you don’t use.' },
+  { Icon: CalendarStar, title: 'Events',          desc: 'One-tap RSVPs for one-off gatherings.' },
+  { Icon: BookOpenText, title: 'Bible',           desc: 'Read and save passages in the app.' },
+  { Icon: Books,        title: 'Library',         desc: 'Shared study PDFs and notes.' },
+  { Icon: HandCoins,    title: 'Giving link',     desc: 'Your church’s giving page, one tap away.' },
+  { Icon: UsersThree,   title: 'More than one group', desc: 'Switch between your groups anytime.' },
+  { Icon: ShieldCheck,  title: 'Admin controls',  desc: 'Manage members and turn off what you don’t use.' },
 ]
 
 // ── For churches (a short band; the full story is on /churches) ──
@@ -99,48 +100,15 @@ const FEATURE_TOUR = [
   },
 ]
 
-// ── How it works ──────────────────────────────────────
-const STEPS = [
-  { step: '1', title: 'Create your group',    desc: "Sign up at coveyspace.com and name your group. You'll instantly get a 6-character invite code." },
-  { step: '2', title: 'Invite your members',  desc: 'Share the invite code with your group. Members sign up and enter the code to join.' },
-  { step: '3', title: 'Start coordinating',   desc: 'Meals, schedules, chat, prayer and birthdays are ready the moment your group joins.' },
-]
-
-// ── What makes Coveyspace different ───────────────────
-const DIFF_CARDS = [
-  {
-    label: 'Small group focus',
-    title: 'Made for your small group, not the whole church',
-    desc: 'Coveyspace is built for the group itself and is free for groups. Any leader can start in minutes without church approval or a subscription.',
-  },
-  {
-    label: 'Two-way community',
-    title: 'Members talk with each other instead of just receiving messages',
-    desc: 'Every member can post prayer requests, claim a dish, sign up to serve and message each other. It’s a shared home for your group, not a one-way announcement tool.',
-  },
-  {
-    label: 'Built for coordination',
-    title: 'More than a group chat',
-    desc: 'A group chat is great for talking. Coveyspace gives everything else a home, from who’s bringing what to who needs prayer, organized the way a small group runs each week.',
-  },
-]
-
-// ── Install (one short band; the app shows its own install banner after sign-up) ──
-const INSTALL = [
-  { device: 'iPhone or iPad', how: 'Open app.coveyspace.com in Safari, tap Share, then Add to Home Screen.' },
-  { device: 'Android',        how: 'Open app.coveyspace.com in Chrome, tap the ⋮ menu, then Install app.' },
-]
-
-// ── FAQ ───────────────────────────────────────────────
+// ── FAQ: each point is made once on the page. Setup is one line in the closing band; installing is
+// in the devices answer (the app also shows its own install banner after sign-up) ──
 const FAQS = [
   { q: 'Is Coveyspace free?', a: 'Yes. Coveyspace is free for small groups and the churches they belong to. There’s no subscription, and you don’t need a credit card to sign up.' },
   { q: "Is my group's data private?",   a: 'Yes. Your messages, prayer requests, birthdays and everything else are visible only to members of your group. We never sell your data or share it with advertisers.' },
   { q: 'How many people can be in a group?', a: 'There’s no hard limit. Coveyspace works well for groups of 5 or 6 and scales comfortably to 30 or more.' },
-  { q: "Can we turn off features we don't use?", a: "Yes. Admins can toggle any feature on or off from the Admin Settings panel. Don't need prayer requests or service schedules? Turn them off and keep your group's space simple." },
-  { q: 'What devices does it work on?', a: 'Any phone, tablet or computer with a modern browser: iPhone, Android, iPad, Mac and PC. There’s nothing to download from an app store. Add it to your home screen and it opens like an app.' },
-  { q: 'Can a church manage multiple small groups in Coveyspace?', a: "Yes. A church links its groups with one Church Code and can send announcements to every group or just to leaders. It can also connect Planning Center to invite people and bring in whole groups. Each group keeps its own private chat, meals and prayer requests. There's more on the For churches page." },
-  { q: 'How is Coveyspace different from Planning Center or Church Center?', a: "Planning Center is church management software for a whole congregation: people, giving, check-ins and volunteer scheduling, with Church Center as its app for members. It's great at getting people into a group. Coveyspace is built for what the group does together after that: sharing meals, praying for one another and staying in touch during the week. The two work side by side." },
-  { q: 'How is this different from Flocknote or a group text?', a: "Flocknote is an outbound communication tool, great for email and text blasts to people who may not open an app. A group text works for quick messages. Coveyspace is a two-way space where members post prayer requests, claim a dish, sign up to serve and message one another. It replaces the group text, the sign-up spreadsheet and the prayer chain with one place built for how a small group runs each week." },
+  { q: 'What devices does it work on?', a: 'Any phone, tablet or computer with a modern browser, with nothing to download from an app store. To keep it on your home screen like an app: on iPhone or iPad, open app.coveyspace.com in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome, tap the ⋮ menu, then Install app.' },
+  { q: 'Can a church manage multiple small groups in Coveyspace?', a: "Yes. A church links its groups with one Church Code, sends announcements and can bring in whole groups from Planning Center. There's more on the For churches page." },
+  { q: 'How is this different from Planning Center, Flocknote or a group text?', a: "Planning Center helps a church manage its people and get them into groups. Flocknote sends one-way emails and texts. A group text is great for quick messages. Coveyspace is for what the group does together each week: members claim a dish, post prayer requests, sign up to serve and message one another, all in one place. It works alongside Planning Center." },
 ]
 
 // ── A week in your group: day tabs with the phone beside them ──
@@ -372,10 +340,11 @@ export default function LandingPage() {
       <main>
 
       {/* ── Hero: the page's one animated moment ─────── */}
-      <section className="bg-gradient-to-b from-jade-50 to-white px-6 pt-20 pb-10 lg:pt-28 lg:pb-24">
-        <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-12 lg:gap-10">
+      {/* No phone here: the tour just below opens on the Home screen, so the first look at the app is there */}
+      <section className="bg-gradient-to-b from-jade-50 to-white px-6 pt-20 pb-12 lg:pt-28 lg:pb-20">
+        <div className="max-w-4xl mx-auto">
 
-          <div className="flex-1 lg:flex-[3] text-center lg:text-left">
+          <div className="text-center">
             <h1 className="font-display font-normal text-[2.6rem] sm:text-6xl lg:text-7xl text-stone-900 leading-tight mb-3">
               {['One place for your', 'whole group.'].map((line, li) => (
                 <div key={li} style={{ overflow: 'hidden', paddingBottom: '0.12em', marginBottom: '-0.12em' }}>
@@ -395,7 +364,7 @@ export default function LandingPage() {
               initial={reduceMotion ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.28, ease: EASE_SPRING }}
-              className="text-stone-600 text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8"
+              className="text-stone-600 text-lg leading-relaxed max-w-xl mx-auto mb-8"
             >
               Meal sign-ups, prayer requests and group chat in one app made for church small groups, house churches and Bible study groups. It’s free for groups and ready in minutes.
             </motion.p>
@@ -404,9 +373,9 @@ export default function LandingPage() {
               initial={reduceMotion ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.42, ease: EASE_SPRING }}
-              className="flex flex-col items-center lg:items-start gap-5"
+              className="flex flex-col items-center gap-5"
             >
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              <div className="flex flex-wrap items-center justify-center gap-3">
                 <a href={START_URL} onClick={() => trackSignupClick('top')} className={`${BTN} bg-jade-700 text-white hover:bg-stone-800 shadow-md`}>
                   Start a group <ArrowRight size={18} weight="bold" aria-hidden="true" />
                 </a>
@@ -417,30 +386,9 @@ export default function LandingPage() {
               <a href="#demo" className="inline-flex items-center gap-1.5 min-h-11 -my-2 font-semibold text-jade-700 hover:text-stone-900">
                 Or try the demo first <ArrowRight size={16} weight="bold" aria-hidden="true" />
               </a>
-              <p className="text-sm text-stone-600 max-w-md">
+              <a href="#about" className="text-sm text-stone-600 max-w-md underline decoration-stone-300 underline-offset-4 hover:text-stone-900 hover:decoration-stone-500">
                 Made by a small group meal coordinator in Portland, OR
-              </p>
-            </motion.div>
-          </div>
-
-          {/* On phones the phone sits under the buttons, cropped to the top of the screen */}
-          <div className="flex flex-1 items-center justify-center">
-            <motion.div
-              animate={reduceMotion ? undefined : { y: [0, -12, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-            >
-              <div className="relative w-60 lg:w-64 p-2.5 bg-stone-800 rounded-[2rem] shadow-2xl max-h-[360px] lg:max-h-none overflow-hidden">
-                <div className="rounded-[1.5rem] overflow-hidden">
-                  <img
-                    src="/screenshots/home-screen.jpg"
-                    alt="The Coveyspace home screen: this week's announcement, the latest chat message, someone to pray for, Thursday's meal and Saturday's hike"
-                    width="600"
-                    height="1298"
-                    className="w-full h-auto block"
-                  />
-                </div>
-                <div aria-hidden="true" className="lg:hidden absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white via-white/80 to-transparent" />
-              </div>
+              </a>
             </motion.div>
           </div>
         </div>
@@ -459,9 +407,9 @@ export default function LandingPage() {
       <section aria-labelledby="extras" className="px-6 pt-6 pb-20 bg-white">
         <div className="max-w-5xl mx-auto">
           <h2 id="extras" className="font-display font-normal text-xl text-stone-800 mb-5 text-center">Also included</h2>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
+          <ul className="grid grid-cols-2 lg:grid-cols-3 gap-x-5 sm:gap-x-8 gap-y-6">
             {EXTRAS.map(({ Icon, title, desc }) => (
-              <li key={title} className="flex gap-3.5">
+              <li key={title} className="flex flex-col sm:flex-row gap-2 sm:gap-3.5">
                 <span className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-jade-50 text-jade-700">
                   <Icon size={20} weight="fill" aria-hidden="true" />
                 </span>
@@ -492,88 +440,20 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ── How it works ─────────────────────────────── */}
-      <section id="how-it-works" className="px-6 py-20 bg-stone-50 scroll-mt-16">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-14 text-center">Set up within a few minutes.</h2>
-          <ol className="relative grid grid-cols-1 md:grid-cols-3 gap-10">
-            {/* Dashed line from the first step's circle to the last */}
-            <div
-              aria-hidden="true"
-              className="hidden md:block absolute border-t-2 border-dashed border-ember/50 pointer-events-none"
-              style={{ top: '20px', left: 'calc(100% / 6)', right: 'calc(100% / 6)' }}
-            />
-            {STEPS.map(({ step, title, desc }) => (
-              <li key={step} className="flex flex-col items-center text-center">
-                <span className="w-10 h-10 rounded-full bg-jade-700 text-white font-display text-xl flex items-center justify-center mb-4 shrink-0 relative z-10" aria-hidden="true">
-                  {step}
-                </span>
-                <h3 className="font-semibold text-stone-800 text-lg mb-2">{title}</h3>
-                <p className="text-stone-500 text-sm leading-relaxed">{desc}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      {/* ── Try it yourself: the live demo (after Also included, so it isn't right under the tour's phone) ── */}
+      <TryDemo />
 
-      {/* ── What makes Coveyspace different ──────────── */}
-      <section className="px-6 py-20 bg-stone-50 relative overflow-hidden">
-        <div aria-hidden="true" className="absolute -right-40 -top-40 w-[560px] h-[560px] rounded-full bg-jade/[0.06] pointer-events-none" />
-        <div className="max-w-4xl mx-auto relative">
-          <div className="text-center mb-12">
-            <h2 className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-3">What makes Coveyspace different.</h2>
-            <p className="text-stone-500 text-sm">Designed specifically for small groups who share life together week after week.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {DIFF_CARDS.map(({ label, title, desc }) => (
-              <div key={label} className="rounded-2xl border border-stone-200 bg-white p-6">
-                <p className="text-xs font-semibold uppercase tracking-widest text-stone-500 mb-2">{label}</p>
-                <h3 className="font-semibold text-stone-800 text-base mb-2 leading-snug">{title}</h3>
-                <p className="text-stone-500 text-sm leading-relaxed">{desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Our Story ─────────────────────────────────── */}
-      <section id="about" className="px-6 py-20 bg-white scroll-mt-16">
+      {/* ── Our story ─────────────────────────────────── */}
+      <section id="about" className="px-6 pt-20 bg-white scroll-mt-16">
         <div className="max-w-2xl mx-auto">
-          <h2 className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-10 text-center">Our Story</h2>
+          <h2 className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-8 text-center">Our story.</h2>
           <div className="flex flex-col gap-5 text-stone-600 text-[1.0625rem] leading-relaxed">
-            <p>Hi, I’m Vuong, the founder of Coveyspace. My wife and I are the meal coordinators for our community group at Bridgetown Church. Each week we share a meal and work through a discussion guide, and once a month we serve together. We love it, but the weekly coordination was getting hard.</p>
-            <p>I’d built web apps before, so I set out to solve the problem for our group. I started with meals and soon realized everything else could live in the same place: chat, prayer requests, birthdays, service schedules and discussion guides.</p>
-            <p>My hope is that Coveyspace keeps your group organized so you can spend less time coordinating and more time on spiritual formation.</p>
+            <p>Hi, I’m Vuong. My wife and I are the meal coordinators for our community group at Bridgetown Church. We love sharing a meal, a discussion guide and a monthly service project, but the weekly coordination was getting hard. So I built Coveyspace for our group, starting with meals, then chat, prayer, birthdays and the rest.</p>
+            <p>My hope is that it keeps your group organized, so you spend less time coordinating and more time on spiritual formation.</p>
             <p className="font-semibold text-stone-800">Vuong Tran, Founder</p>
           </div>
         </div>
       </section>
-
-      {/* ── Install: one short band ───────────────────── */}
-      <section id="install" aria-labelledby="install-title" className="px-6 py-10 bg-stone-50 scroll-mt-16">
-        <div className="max-w-4xl mx-auto flex flex-col md:flex-row md:items-center gap-5 md:gap-10">
-          <div className="flex items-center gap-3.5 md:w-64 shrink-0">
-            <span className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-jade-50 text-jade-700">
-              <DeviceMobile size={20} weight="fill" aria-hidden="true" />
-            </span>
-            <div>
-              <h2 id="install-title" className="font-display font-normal text-xl text-stone-800">Use it like an app</h2>
-              <p className="text-sm text-stone-500">No app store needed</p>
-            </div>
-          </div>
-          <dl className="flex-1 grid sm:grid-cols-2 gap-4">
-            {INSTALL.map(({ device, how }) => (
-              <div key={device}>
-                <dt className="text-xs font-semibold uppercase tracking-widest text-stone-500 mb-1">{device}</dt>
-                <dd className="text-sm text-stone-600 leading-relaxed">{how}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* ── Try it yourself: the live demo, near the end so the app isn't shown three times in a row ── */}
-      <TryDemo />
 
       {/* ── FAQ ───────────────────────────────────────── */}
       <section id="faq" className="px-6 pt-20 pb-24 bg-white scroll-mt-16">
@@ -616,7 +496,8 @@ export default function LandingPage() {
       <section className="px-6 py-20 lg:py-24 text-center bg-jade-700 relative overflow-hidden">
         <div aria-hidden="true" className="absolute -left-32 -bottom-32 w-[480px] h-[480px] rounded-full bg-white/[0.06] pointer-events-none" />
         <div className="max-w-4xl mx-auto relative">
-          <h2 className="font-display font-normal text-4xl sm:text-5xl lg:text-6xl text-white mb-8">Bring your whole group together.</h2>
+          <h2 className="font-display font-normal text-4xl sm:text-5xl lg:text-6xl text-white mb-4">Bring your whole group together.</h2>
+          <p className="text-jade-50 text-lg mb-8">Create a group, share your 6-character invite code, and you’re set.</p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <a href={START_URL} onClick={() => trackSignupClick('bottom')} className={`${BTN} bg-white text-jade-700 hover:bg-jade-50 shadow-lg`}>
               Start a group <ArrowRight size={18} weight="bold" aria-hidden="true" />

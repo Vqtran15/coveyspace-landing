@@ -5,7 +5,7 @@ import { HelmetProvider } from 'react-helmet-async'
 import './index.css'
 import App from './App.jsx'
 
-// A new page starts at the top, unless the link points at a section (#faq, #how-it-works)
+// A new page starts at the top, unless the link points at a section (#faq, #demo)
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
