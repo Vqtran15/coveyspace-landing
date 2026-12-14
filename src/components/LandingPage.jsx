@@ -111,7 +111,98 @@ const FAQS = [
   { q: 'How is this different from Planning Center, Flocknote or a group text?', a: "Planning Center helps a church manage its people and get them into groups. Flocknote sends one-way emails and texts. A group text is great for quick messages. Coveyspace is for what the group does together each week: members claim a dish, post prayer requests, sign up to serve and message one another, all in one place. It works alongside Planning Center." },
 ]
 
-// ── A week in your group: day tabs with the phone beside them ──
+// ── A week in your group on phones and tablets: one card per day, swiped sideways ──
+// The day tabs put the buttons at the top and the screenshot at the bottom of a section taller
+// than the screen, so every day meant scrolling down to see it and back up for the next. Each
+// card fits on one screen; the next card peeks in at the edge, and the dots show where you are.
+const CARD_W = 'min(78vw, 300px)'
+
+function WeekCards() {
+  const [active, setActive] = useState(0)
+  const [swiped, setSwiped] = useState(false)
+  const track = useRef(null)
+  const raf = useRef(0)
+  const reduceMotion = useReducedMotion()
+
+  const onScroll = () => {
+    cancelAnimationFrame(raf.current)
+    raf.current = requestAnimationFrame(() => {
+      const el = track.current
+      if (!el) return
+      const mid = el.scrollLeft + el.clientWidth / 2
+      let best = 0, bestD = Infinity
+      ;[...el.children].forEach((c, i) => {
+        const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid)
+        if (d < bestD) { bestD = d; best = i }
+      })
+      setActive(best)
+      if (el.scrollLeft > 8) setSwiped(true)
+    })
+  }
+  useEffect(() => () => cancelAnimationFrame(raf.current), [])
+
+  const go = i => {
+    const el = track.current, card = el?.children[i]
+    if (!card) return
+    el.scrollTo({ left: card.offsetLeft - (el.clientWidth - card.offsetWidth) / 2, behavior: reduceMotion ? 'auto' : 'smooth' })
+  }
+
+  return (
+    <div className="lg:hidden pb-16" role="region" aria-roledescription="carousel" aria-label="A week in your group">
+      <div
+        ref={track}
+        onScroll={onScroll}
+        className="flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-hide py-2"
+        style={{ paddingInline: `calc((100% - ${CARD_W}) / 2)` }}
+      >
+        {FEATURE_TOUR.map((t, i) => (
+          <div
+            key={t.day}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${FEATURE_TOUR.length}: ${t.day}`}
+            className="snap-center shrink-0 rounded-3xl bg-stone-50 border border-stone-200 px-5 pt-5 pb-6 flex flex-col items-center text-center"
+            style={{ width: CARD_W }}
+          >
+            <div className="flex items-center gap-2 mb-2">
+              <span className={`w-8 h-8 rounded-lg inline-flex items-center justify-center ${t.color}`}>
+                <t.Icon size={18} weight="fill" aria-hidden="true" />
+              </span>
+              <span className="text-sm font-bold uppercase tracking-wider text-jade-700">{t.day}</span>
+            </div>
+            <h3 className="font-display text-2xl text-stone-800 mb-1.5">{t.title}</h3>
+            <p className="text-sm text-stone-600 leading-relaxed mb-5 min-h-[4.5rem]">{t.shortDesc}</p>
+            <div className="w-[190px] p-1.5 bg-stone-800 rounded-[1.6rem] shadow-xl mt-auto">
+              <div className="rounded-[1.2rem] overflow-hidden" style={{ aspectRatio: '600 / 1298' }}>
+                <img src={t.screenshot} alt={t.alt} width="600" height="1298" loading="lazy" className="w-full h-full object-cover object-top" />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-3 flex justify-center">
+        {FEATURE_TOUR.map((t, i) => (
+          <button
+            key={t.day}
+            type="button"
+            onClick={() => go(i)}
+            aria-label={`Show ${t.day}`}
+            aria-current={i === active ? 'true' : undefined}
+            className="w-7 h-11 flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-jade-700 rounded-full"
+          >
+            <span className={`block h-2 rounded-full transition-all duration-200 motion-reduce:transition-none ${i === active ? 'w-5 bg-jade-700' : 'w-2 bg-stone-300'}`} />
+          </button>
+        ))}
+      </div>
+      <p aria-hidden="true" className={`text-center text-sm text-stone-500 transition-opacity duration-300 ${swiped ? 'opacity-0' : 'opacity-100'}`}>
+        Swipe to see the rest of the week <ArrowRight size={14} weight="bold" className="inline -mt-0.5" />
+      </p>
+    </div>
+  )
+}
+
+// ── A week in your group on computers: day tabs with the phone beside them ──
 function WeekTour() {
   const [active, setActive] = useState(0)
   const tabs = useRef([])
@@ -139,7 +230,7 @@ function WeekTour() {
   const next = FEATURE_TOUR[(active + 1) % n]
 
   return (
-    <div className="max-w-5xl mx-auto px-6 pb-16">
+    <div className="hidden lg:block max-w-5xl mx-auto px-6 pb-16">
       <div role="tablist" aria-label="Days of the week" onKeyDown={onKeyDown} className="flex gap-2 overflow-x-auto scrollbar-hide -mx-6 px-6 py-1 sm:justify-center">
         {FEATURE_TOUR.map((t, i) => (
           <button
@@ -416,6 +507,7 @@ export default function LandingPage() {
           <h2 className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-2">A week in your group.</h2>
           <p className="text-stone-500 text-base max-w-xl mx-auto">Spend a week with the Thursday Night Group, from Sunday’s look at the week ahead to Saturday’s service project.</p>
         </div>
+        <WeekCards />
         <WeekTour />
       </section>
 
