@@ -235,9 +235,10 @@ function TryDemo() {
             Spend a minute in the Thursday Night Group. Try Coveyspace and explore if it’s the right fit for your community. Sign up for your
             weekly meal, send a message to the whole group, or create a prayer request.
           </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+          {/* Phones have one way in: the picture's "Tap here to try the demo" (sm matches the 640px `wide` query) */}
+          <div className="mt-6 hidden sm:flex flex-wrap items-center justify-center lg:justify-start gap-3">
             <a href={DEMO_URL} target="_blank" rel="noopener" onClick={open} className={`${BTN} bg-jade-700 text-white hover:bg-stone-800 shadow-md`}>
-              {wide ? 'Open full screen' : 'Try the demo'} <ArrowSquareOut size={18} weight="bold" aria-hidden="true" />
+              Open full screen <ArrowSquareOut size={18} weight="bold" aria-hidden="true" />
             </a>
           </div>
         </div>
