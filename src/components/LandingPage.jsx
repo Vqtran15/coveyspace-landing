@@ -226,7 +226,7 @@ function TryDemo() {
   }
 
   return (
-    <section id="demo" aria-labelledby="demo-title" className="px-6 pt-20 bg-white scroll-mt-16">
+    <section id="demo" aria-labelledby="demo-title" className="px-6 bg-white scroll-mt-24">
       <div className="max-w-5xl mx-auto rounded-3xl bg-jade-50 px-6 py-12 sm:px-10 flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
         <div className="flex-1 min-w-0 text-center lg:text-left">
           <p className="text-sm font-bold uppercase tracking-wider text-jade-700 mb-1.5">Try it yourself</p>
