@@ -42,3 +42,30 @@ html {
 .animate-page-enter {
   animation: page-enter 0.35s ease-out;
 }
+
+/* "Tap here to try the demo": the hand double-taps every 2.6s, with a ripple under the fingertip
+   on each tap, so the button reads as something to press rather than part of the app screenshot */
+@keyframes hand-tap {
+  0%, 50%, 100% { transform: none; }
+  55%           { transform: translateY(2px) scale(0.86); }
+  61%           { transform: none; }
+  66%           { transform: translateY(2px) scale(0.86); }
+  72%           { transform: none; }
+}
+@keyframes hand-tap-ripple {
+  0%, 53%  { opacity: 0; transform: scale(0.4); }
+  56%      { opacity: 0.9; transform: scale(0.8); }
+  64%      { opacity: 0.9; transform: scale(1); }
+  67%      { opacity: 0.9; transform: scale(1.2); }
+  90%, 100% { opacity: 0; transform: scale(2.6); }
+}
+.hand-tap { position: relative; display: inline-flex; }
+.hand-tap > svg { animation: hand-tap 2.6s ease-in-out infinite; transform-origin: 50% 90%; }
+.hand-tap::after {
+  content: ''; position: absolute; left: 18%; top: -6%; width: 45%; aspect-ratio: 1;
+  border-radius: 9999px; border: 2px solid currentColor; opacity: 0; pointer-events: none;
+  animation: hand-tap-ripple 2.6s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hand-tap > svg, .hand-tap::after { animation: none; }
+}

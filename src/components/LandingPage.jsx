@@ -282,7 +282,7 @@ function TryDemo() {
                       className="group absolute inset-0 flex items-center justify-center bg-stone-900/50 focus-visible:outline-none"
                     >
                       <span className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-jade-700 text-white font-semibold whitespace-nowrap shadow-xl ring-4 ring-white/90 transition-transform group-hover:scale-105 group-focus-visible:ring-jade-50">
-                        <HandTap size={20} weight="fill" aria-hidden="true" /> Tap here to try the demo
+                        <span className="hand-tap"><HandTap size={20} weight="fill" aria-hidden="true" /></span> Tap here to try the demo
                       </span>
                     </motion.button>
                   )}
@@ -290,14 +290,11 @@ function TryDemo() {
               </>) : (
                 <a href={DEMO_URL} target="_blank" rel="noopener" onClick={open} className="block w-full h-full" aria-label="Open the demo full screen">
                   <img src="/screenshots/meal-signup.jpg" alt="" width="600" height="1298" loading="lazy" className="w-full h-full object-cover object-top" />
-                  {/* Dimmed, with the button in the middle and a soft pulse: at the bottom of the screenshot,
-                      in the app's own orange, it read as one of the app's buttons */}
+                  {/* Dimmed, with the button in the middle and a double-tapping hand (index.css .hand-tap):
+                      at the bottom of the screenshot, in the app's own orange, it read as one of the app's buttons */}
                   <span className="absolute inset-0 flex items-center justify-center bg-stone-900/55">
-                    <span className="relative inline-flex">
-                      {!reduceMotion && <span aria-hidden="true" className="absolute inset-0 rounded-full bg-white/70 animate-ping [animation-duration:1.8s]" />}
-                      <span className="relative inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-jade-700 text-white text-sm font-semibold whitespace-nowrap shadow-xl ring-4 ring-white/90">
-                        <HandTap size={18} weight="fill" aria-hidden="true" /> Tap here to try the demo
-                      </span>
+                    <span className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-jade-700 text-white text-sm font-semibold whitespace-nowrap shadow-xl ring-4 ring-white/90">
+                      <span className="hand-tap"><HandTap size={18} weight="fill" aria-hidden="true" /></span> Tap here to try the demo
                     </span>
                   </span>
                 </a>
