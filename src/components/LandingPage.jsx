@@ -203,7 +203,7 @@ function WeekTour() {
 // site, not on localhost or a preview URL. It's drawn at a real phone's size (390×844) and scaled to
 // the frame. On a phone, a working phone inside the page is cramped and fights the page's scrolling,
 // so phones get a picture of it and a button that opens the demo full screen.
-const DEMO_W = 390, DEMO_H = 844, DEMO_SCALE = 0.78
+const DEMO_W = 390, DEMO_H = 844, DEMO_SCALE = 0.84
 function TryDemo() {
   const [wide, setWide] = useState(false)
   useEffect(() => {
@@ -227,7 +227,7 @@ function TryDemo() {
 
   return (
     <section id="demo" aria-labelledby="demo-title" className="px-6 bg-white scroll-mt-24">
-      <div className="max-w-5xl mx-auto rounded-3xl bg-jade-50 px-6 py-12 sm:px-10 flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
+      <div className="max-w-5xl mx-auto rounded-3xl bg-jade-50 px-6 py-12 lg:py-8 sm:px-10 flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
         <div className="flex-1 min-w-0 text-center lg:text-left">
           <p className="text-sm font-bold uppercase tracking-wider text-jade-700 mb-1.5">Try it yourself</p>
           <h2 id="demo-title" className="font-display font-normal text-3xl sm:text-4xl text-stone-800 mb-3">Here’s a sneak peek.</h2>
@@ -235,12 +235,14 @@ function TryDemo() {
             Spend a minute in the Thursday Night Group. Try Coveyspace and explore if it’s the right fit for your community. Sign up for your
             weekly meal, send a message to the whole group, or create a prayer request.
           </p>
-          {/* Phones have one way in: the picture's "Tap here to try the demo" (sm matches the 640px `wide` query) */}
-          <div className="mt-6 hidden sm:flex flex-wrap items-center justify-center lg:justify-start gap-3">
-            <a href={DEMO_URL} target="_blank" rel="noopener" onClick={open} className={`${BTN} bg-jade-700 text-white hover:bg-stone-800 shadow-md`}>
-              Open full screen <ArrowSquareOut size={18} weight="bold" aria-hidden="true" />
+          {/* The way in is the phone itself ("Tap here to try the demo"). On a computer the demo opened in
+              its own tab is laid out for the big screen, so it's offered as that, not as "full screen" */}
+          <p className="mt-6 hidden lg:block text-sm text-stone-500 max-w-md">
+            Coveyspace works on any screen. On a computer it’s laid out for the bigger window.{' '}
+            <a href={DEMO_URL} target="_blank" rel="noopener" onClick={() => trackEvent('demo_open_desktop')} className="inline-flex items-center gap-1 font-semibold text-jade-700 hover:text-stone-900 whitespace-nowrap">
+              See how it looks on a computer <ArrowRight size={14} weight="bold" aria-hidden="true" />
             </a>
-          </div>
+          </p>
         </div>
 
         <div className="shrink-0">
