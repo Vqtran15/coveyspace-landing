@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async'
 import {
   ForkKnife, CalendarCheck, CalendarStar, ChatCircleDots, HandsPraying,
   Cake, BookBookmark, HandCoins, ArrowRight, Plus, Megaphone, UsersThree,
-  ShieldCheck, BookOpenText, Books, ArrowsClockwise, ArrowSquareOut, HandTap,
+  ShieldCheck, BookOpenText, Books, ArrowsClockwise, HandTap,
 } from '@phosphor-icons/react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import PageLink from './PageLink.jsx'
@@ -290,9 +290,14 @@ function TryDemo() {
               </>) : (
                 <a href={DEMO_URL} target="_blank" rel="noopener" onClick={open} className="block w-full h-full" aria-label="Open the demo full screen">
                   <img src="/screenshots/meal-signup.jpg" alt="" width="600" height="1298" loading="lazy" className="w-full h-full object-cover object-top" />
-                  <span className="absolute inset-x-0 bottom-0 pt-16 pb-5 flex justify-center bg-gradient-to-t from-white via-white/90 to-transparent">
-                    <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-jade-700 text-white text-sm font-semibold shadow-md">
-                      Tap here to try the demo <ArrowSquareOut size={16} weight="bold" aria-hidden="true" />
+                  {/* Dimmed, with the button in the middle and a soft pulse: at the bottom of the screenshot,
+                      in the app's own orange, it read as one of the app's buttons */}
+                  <span className="absolute inset-0 flex items-center justify-center bg-stone-900/55">
+                    <span className="relative inline-flex">
+                      {!reduceMotion && <span aria-hidden="true" className="absolute inset-0 rounded-full bg-white/70 animate-ping [animation-duration:1.8s]" />}
+                      <span className="relative inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-jade-700 text-white text-sm font-semibold whitespace-nowrap shadow-xl ring-4 ring-white/90">
+                        <HandTap size={18} weight="fill" aria-hidden="true" /> Tap here to try the demo
+                      </span>
                     </span>
                   </span>
                 </a>
