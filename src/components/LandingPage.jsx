@@ -203,15 +203,26 @@ function WeekTour() {
 // site, not on localhost or a preview URL. It's drawn at a real phone's size (390×844) and scaled to
 // the frame. On a phone, a working phone inside the page is cramped and fights the page's scrolling,
 // so phones get a picture of it and a button that opens the demo full screen.
-const DEMO_W = 390, DEMO_H = 844, DEMO_SCALE = 0.84
+// The phone's size follows the window's height so the whole card fits on screen under the sticky nav:
+// at most 84% of a real phone, at least 55% (a very short window scrolls instead).
+const DEMO_W = 390, DEMO_H = 844, DEMO_MAX_SCALE = 0.84, DEMO_MIN_SCALE = 0.55
+const NAV_H = 72                // the sticky nav, plus a little air
+const demoScaleFor = (w, h) => {
+  const cardPad = w >= 1024 ? 64 : 96    // the card's py-8 (lg) / py-12
+  const room = h - NAV_H - cardPad - 20 - 16 // 20: the frame's border; 16: a little air below
+  return Math.min(DEMO_MAX_SCALE, Math.max(DEMO_MIN_SCALE, room / DEMO_H))
+}
 function TryDemo() {
   const [wide, setWide] = useState(false)
+  const [scale, setScale] = useState(DEMO_MAX_SCALE)
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 640px)')
     const on = () => setWide(mq.matches)
-    on()
+    const size = () => setScale(demoScaleFor(window.innerWidth, window.innerHeight))
+    on(); size()
     mq.addEventListener('change', on)
-    return () => mq.removeEventListener('change', on)
+    window.addEventListener('resize', size)
+    return () => { mq.removeEventListener('change', on); window.removeEventListener('resize', size) }
   }, [])
   const open = () => trackEvent('demo_open_full')
   // The live demo sits under a "Tap here to try the demo" cover until it's pressed, so it reads as
@@ -247,7 +258,7 @@ function TryDemo() {
 
         <div className="shrink-0">
           <div className="p-2.5 bg-stone-800 rounded-[2rem] shadow-2xl">
-            <div className="relative rounded-[1.5rem] overflow-hidden bg-white" style={wide ? { width: DEMO_W * DEMO_SCALE, height: DEMO_H * DEMO_SCALE } : { width: 240, height: 380 }}>
+            <div className="relative rounded-[1.5rem] overflow-hidden bg-white" style={wide ? { width: Math.round(DEMO_W * scale), height: Math.round(DEMO_H * scale) } : { width: 240, height: 380 }}>
               {wide ? (<>
                 <iframe
                   ref={frame}
@@ -259,7 +270,7 @@ function TryDemo() {
                   width={DEMO_W}
                   height={DEMO_H}
                   className="absolute top-0 left-0 border-0 origin-top-left"
-                  style={{ width: DEMO_W, height: DEMO_H, transform: `scale(${DEMO_SCALE})` }}
+                  style={{ width: DEMO_W, height: DEMO_H, transform: `scale(${scale})` }}
                 />
                 <AnimatePresence>
                   {!started && (
